@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entenda o Mundo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fs:1;--r:14px;--ui:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;--hd:'Fraunces',Georgia,serif;--rd:'Source Serif 4',Georgia,serif}
+:root[data-theme=dark]{--bg:#0e1116;--bg2:#141920;--card:#1a2029;--card2:#202833;--line:#2a323d;--tx:#ebe8e1;--mut:#9aa4b2;--ac:#e9b44c;--acink:#1a1405;--tl:#5ec8c0;--dg:#ef7b6b;--ok:#6fd49a;--shadow:0 10px 30px rgba(0,0,0,.35);
+ --t-fato:#5ec8c0;--t-interp:#9db4ff;--t-opiniao:#ea96d6;--t-hipotese:#e9b44c;--t-controverso:#ef8a7a}
+:root[data-theme=light]{--bg:#fbf3e4;--bg2:#f7ecd9;--card:#fffaf0;--card2:#fbf3e6;--line:#eadfc9;--tx:#14283a;--mut:#5a6a72;--ac:#0e6670;--acink:#ffffff;--tl:#2b8a87;--gold:#d9a233;--soft:#d9ebe5;--dg:#c0392b;--ok:#1d7a4a;--shadow:0 6px 20px rgba(80,60,20,.09);
+ --t-fato:#0f766e;--t-interp:#3b4fbf;--t-opiniao:#a1307f;--t-hipotese:#9a6a07;--t-controverso:#b3392b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:calc(16px*var(--fs));scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--ui);line-height:1.5;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ac)}
+h1,h2,h3{font-family:var(--hd);font-weight:700;line-height:1.2;letter-spacing:-.01em}
+h1{font-size:clamp(1.7rem,5vw,2.6rem)}h2{font-size:1.35rem}h3{font-size:1.08rem}
+.mut{color:var(--mut)}.sm{font-size:.86rem}.xs{font-size:.76rem}.b{font-weight:700}
+.hide{display:none!important}
+/* shell */
+.shell{display:grid;grid-template-columns:1fr;min-height:100vh}
+.side{display:none}
+.main{padding:18px 16px 96px;max-width:960px;width:100%;margin:0 auto}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg2);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav button{background:none;border:0;display:grid;justify-items:center;gap:2px;padding:6px 2px;color:var(--mut);font-size:.68rem;font-weight:600;cursor:pointer;border-radius:10px}
+.bnav button.on{color:var(--ac)}
+.bnav svg,.side svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){
+ .shell{grid-template-columns:250px 1fr}.bnav{display:none}
+ .side{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;padding:22px 14px;border-right:1px solid var(--line);background:var(--bg2)}
+ .side .nv{display:flex;align-items:center;gap:12px;background:none;border:0;padding:11px 12px;border-radius:12px;color:var(--mut);font-weight:600;cursor:pointer;text-align:left}
+ .side .nv:hover{background:var(--card)}.side .nv.on{background:var(--card);color:var(--ac)}
+ .main{padding:34px 36px 60px}
+}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--hd);font-weight:700;font-size:1.15rem;margin-bottom:18px;cursor:pointer;background:none;border:0;color:var(--tx)}
+.logo svg{width:34px;height:34px;flex:none}
+/* ui */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card+.card,.stack>*+*{margin-top:14px}
+.grid2{display:grid;gap:14px}.grid3{display:grid;gap:14px}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:var(--card2);color:var(--tx);border-radius:12px;padding:10px 16px;font-weight:600;font-size:.94rem;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--ac)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--acink)}.btn.pri:hover{filter:brightness(1.08)}
+.btn.dg{color:var(--dg);border-color:color-mix(in srgb,var(--dg) 45%,var(--line))}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn.ghost{background:transparent}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:600;cursor:pointer;color:var(--tx)}
+.chip:hover{border-color:var(--ac)}.chip.on{background:var(--ac);color:var(--acink);border-color:var(--ac)}
+.chip.dash{border-style:dashed;color:var(--mut)}
+.badge{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:3px 8px;border:1.5px solid currentColor}
+.tipo-fato{color:var(--t-fato)}.tipo-interpretacao{color:var(--t-interp)}.tipo-opiniao{color:var(--t-opiniao)}.tipo-hipotese{color:var(--t-hipotese)}.tipo-controverso{color:var(--t-controverso)}
+.demo{background:color-mix(in srgb,var(--ac) 14%,var(--card));border:1px dashed var(--ac);border-radius:12px;padding:10px 14px;font-size:.88rem;display:flex;gap:10px;align-items:flex-start}
+.demo b{color:var(--ac)}
+input[type=text],input[type=search],textarea,select{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:1rem}
+textarea{min-height:110px;resize:vertical;line-height:1.55}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+label.l{display:block;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{background:none;border:0;border-radius:9px;padding:8px 14px;font-weight:600;font-size:.88rem;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--ac);color:var(--acink)}
+.prose{font-family:var(--rd);font-size:1.12rem;line-height:1.72;max-width:68ch}
+.prose p+p{margin-top:.8em}
+.hr{height:1px;background:var(--line);margin:16px 0;border:0}
+.empty{text-align:center;padding:30px 14px;color:var(--mut)}
+.pt{border-left:3px solid var(--line);padding:2px 0 2px 14px}
+.pt+.pt{margin-top:16px}
+.pt h3{font-family:var(--ui);font-size:1rem;margin:6px 0 4px}
+.src{display:inline-block;font-size:.72rem;font-weight:700;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:4px;color:var(--mut);cursor:pointer}
+.big{font-size:1.1rem;padding:16px 18px}
+.hero{padding:34px 0 10px}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.steps{counter-reset:s;display:grid;gap:10px}
+.steps li{list-style:none;counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+.steps li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:var(--acink);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.note{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card2)}
+.note.fonte{border-left:4px solid var(--tl)}.note.mine{border-left:4px solid var(--ac)}
+.tag{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.estado{border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:800;border:1.5px solid currentColor}
+.e-guardado{color:var(--mut)}.e-estudando{color:var(--t-interp)}.e-compreendido{color:var(--ok)}.e-revisar{color:var(--t-controverso)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.tabs .chip{white-space:nowrap}
+.flip{perspective:900px;min-height:200px}
+.flipin{background:var(--card2);border:1.5px solid var(--ac);border-radius:16px;min-height:200px;display:grid;place-items:center;text-align:center;padding:22px;cursor:pointer;font-family:var(--rd);font-size:1.15rem}
+.crumbs{display:flex;gap:6px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);align-items:center}
+.crumbs .chip{padding:3px 9px;font-size:.78rem}
+svg.graph{width:100%;height:auto;max-height:340px}
+svg.graph text{font-family:var(--ui);font-size:11px;fill:var(--tx)}
+svg.graph .nd{cursor:pointer}
+/* modal */
+.mbk{position:fixed;inset:0;background:rgba(5,8,12,.62);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.mdl{background:var(--card);border:1px solid var(--line);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.mbk{align-items:center}.mdl{border-radius:20px}}
+.mdl h2{margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--ac);color:var(--tx);border-radius:12px;padding:10px 16px;font-weight:600;font-size:.9rem;z-index:90;box-shadow:var(--shadow);max-width:90vw}
+@media(min-width:900px){.toast{bottom:30px}}
+.landing{max-width:1000px;margin:0 auto;padding:22px 18px 60px}
+.mod{position:relative;overflow:hidden}
+.mod .num{position:absolute;right:14px;top:6px;font-family:var(--hd);font-size:3.4rem;opacity:.12}
+.sticky{position:sticky;bottom:70px;z-index:20}
+@media(min-width:900px){.sticky{bottom:14px}}
+details summary{cursor:pointer;font-weight:600}
+.pipe{display:grid;gap:6px;margin-top:8px}
+.pipe div{display:flex;gap:10px;align-items:flex-start;font-size:.86rem}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--mut)}
+.dot.on{background:var(--ok)}
+.grid2>.card,.grid3>.card{margin-top:0!important}.main,.shell{min-width:0}.main>*{max-width:100%}.tabs{max-width:100%}svg.graph{max-width:100%;height:auto}html,body{overflow-x:hidden}
+
+:root[data-theme=light] body{background:radial-gradient(900px 380px at -10% 8%,rgba(120,190,180,.28),transparent 60%),radial-gradient(700px 360px at 110% 0%,rgba(244,200,150,.35),transparent 60%),var(--bg)}
+.home{max-width:620px;margin:0 auto}
+.hd{display:grid;grid-template-columns:36px 1fr 36px;align-items:start;gap:6px}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center}
+.brand .lg{width:92px;height:auto}
+.brand h1{font-size:clamp(1.7rem,8vw,2.3rem);line-height:.98;text-transform:uppercase;letter-spacing:.01em;margin-top:2px}
+.brand .slogan{font-family:var(--rd);font-style:italic;font-size:1.02rem;margin-top:10px;color:var(--tx)}
+.gear{background:none;border:0;cursor:pointer;color:var(--tx);padding:6px;border-radius:50%;grid-column:3}
+.gear svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7}
+.sb{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 8px 6px 10px;box-shadow:var(--shadow)}
+.sb input{flex:1;min-width:0;border:0!important;background:none!important;box-shadow:none!important;font-size:.95rem;padding:10px 4px!important;outline:none}
+.sb button{background:none;border:0;cursor:pointer;color:var(--mut);display:grid;place-items:center;width:36px;height:36px;border-radius:50%}
+.sb button:hover{background:var(--bg2)}
+.sb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.mcard{background:linear-gradient(180deg,var(--card),var(--card2));border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:14px 8px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.mcard svg.ic{width:62px;height:62px}
+.mcard h3{font-size:1.02rem;line-height:1.15;margin-top:4px}
+.mcard p{font-size:.82rem;color:var(--tx);line-height:1.25}
+.mcard .chev{width:20px;height:20px;stroke:var(--tx);fill:none;stroke-width:2;margin-top:6px}
+.feat{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px}
+.feat h2{font-size:1.2rem}
+.link{background:none;border:0;color:var(--ac);font-weight:700;cursor:pointer;font-size:.95rem}
+.fbody{display:grid;grid-template-columns:84px 1fr;gap:12px;margin-top:12px;cursor:pointer}
+.thumb{border-radius:12px;background:linear-gradient(160deg,#3f8f95,#1f5e66);display:grid;place-items:center;min-height:96px}
+.thumb svg{width:46px;height:46px;stroke:#fbf3e4;fill:none;stroke-width:1.6}
+.fbody .tx{border-left:4px solid var(--ac);padding-left:10px;min-width:0}
+.cat{display:inline-block;background:var(--soft);color:var(--ac);font-weight:700;font-size:.82rem;border-radius:8px;padding:2px 10px}
+.fbody h3{font-size:1.15rem;margin:6px 0 4px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ac);border-radius:99px}
+.cont{margin-top:14px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--soft);border:1.5px solid #bcd9d0;border-radius:18px;padding:14px;cursor:pointer;color:var(--tx)}
+.cont svg{width:36px;height:36px;stroke:var(--ac);fill:none;stroke-width:1.6;flex:none}
+.cont b{display:block;font-family:var(--hd);color:var(--ac)}
+.rsrc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;border-radius:999px;font-size:.74rem;font-weight:700;padding:2px 10px;border:1.5px solid currentColor}
+.k-ref{color:#8a5a12}.k-sci{color:#2c4fb0}.k-ok{color:var(--ok)}.k-err{color:var(--dg)}
+.sumry{white-space:pre-line}
+.lnk{word-break:break-all;font-size:.78rem}
+@media(min-width:900px){.main:has(.home){padding-top:26px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<script>
+/* =====================================================================
+   ENTENDA O MUNDO — protótipo
+   Organização do código:
+   1. CONFIG            provedores ativos
+   2. DADOS DEMO        conteúdos de demonstração (identificados como tal)
+   3. SERVIÇOS          pesquisa externa → coleta → IA → referências (camada trocável)
+   4. STORE             armazenamento local (não é conta na nuvem)
+   5. UI / TELAS / AÇÕES / ROTEADOR
+   ===================================================================== */
+"use strict";
+
+/* ---------- 1. CONFIG ---------- */
+const CONFIG = {
+  providers: { search: "demo", ai: "demo" },     // trocar para "web", "crossref", "llm" quando existirem
+  backendBase: "/api",                           // chamadas reais passam por um backend; NUNCA chaves no frontend
+  storageKey: "entenda-mundo:v1"
+};
+
+/* ---------- 2. DADOS DEMO ---------- */
+const SOURCES = {
+  "hobsbawm-era": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "A Era das Revoluções: Europa 1789–1848", autor: "Eric J. Hobsbawm", data: "1962 (1ª ed.)" },
+  "thompson": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "A Formação da Classe Operária Inglesa", autor: "E. P. Thompson", data: "1963 (1ª ed.)" },
+  "ashton": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "The Industrial Revolution, 1760–1830", autor: "T. S. Ashton", data: "1948 (1ª ed.)" },
+  "smith": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "Uma Investigação sobre a Natureza e as Causas da Riqueza das Nações", autor: "Adam Smith", data: "1776" },
+  "marx": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "O Capital: crítica da economia política (Livro I)", autor: "Karl Marx", data: "1867" },
+  "weber": { tipo: "Obra (referência clássica)", instituicao: "—", titulo: "A Ética Protestante e o Espírito do Capitalismo", autor: "Max Weber", data: "1904–1905" },
+  "james": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "The Principles of Psychology", autor: "William James", data: "1890" },
+  "freud": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "A Interpretação dos Sonhos", autor: "Sigmund Freud", data: "1899 (datado de 1900)" },
+  "watson": { tipo: "Artigo (referência clássica)", instituicao: "Psychological Review", titulo: "Psychology as the Behaviorist Views It", autor: "John B. Watson", data: "1913" },
+  "wundt": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "Grundzüge der physiologischen Psychologie", autor: "Wilhelm Wundt", data: "1873–1874" },
+  "fausto": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "História do Brasil", autor: "Boris Fausto", data: "1994 (1ª ed.)" },
+  "prado": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "Formação do Brasil Contemporâneo", autor: "Caio Prado Júnior", data: "1942" },
+  "holanda": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "Raízes do Brasil", autor: "Sérgio Buarque de Holanda", data: "1936" },
+  "furtado": { tipo: "Livro (referência clássica)", instituicao: "—", titulo: "Formação Econômica do Brasil", autor: "Celso Furtado", data: "1959" }
+};
+const TIPOS = {
+  fato: ["Fato documentado", "Informação amplamente documentada e aceita."],
+  interpretacao: ["Interpretação de autores", "Leitura de um ou mais autores sobre os fatos."],
+  opiniao: ["Opinião", "Avaliação de valor. Não pode ser comprovada como fato."],
+  hipotese: ["Hipótese", "Explicação proposta que ainda está em discussão."],
+  controverso: ["Controverso", "Tema em que há debate real entre especialistas."]
+};
+
+const TOPICS = {
+"revolucao-industrial": {
+  id: "revolucao-industrial", titulo: "Revolução Industrial", area: "História",
+  tags: ["indústria", "trabalho", "tecnologia", "capitalismo"],
+  keywords: ["revolucao industrial", "industrializacao", "maquina a vapor", "fabrica", "industrial"],
+  entenda: "A Revolução Industrial foi o conjunto de mudanças técnicas, econômicas e sociais que, a partir da segunda metade do século XVIII na Grã-Bretanha, deslocou a produção artesanal e agrícola para a produção mecanizada em fábricas. A energia do vapor, o carvão e as novas máquinas têxteis transformaram a forma de produzir, de trabalhar e de viver nas cidades.",
+  contexto: [
+    "Antes da industrialização, a maior parte da produção era agrícola ou artesanal, feita em oficinas e em casas, no ritmo das estações e movida por força humana, animal, da água e do vento.",
+    "Na Grã-Bretanha do século XVIII combinaram-se fatores como crescimento populacional, mudanças na propriedade rural, acúmulo de capital comercial, disponibilidade de carvão e ferro e acesso a mercados no exterior. Os historiadores discordam sobre o peso de cada um deles.",
+    "A indústria têxtil, em especial a do algodão, foi o setor-líder das primeiras décadas."],
+  pontos: [
+    { t: "Começa na Grã-Bretanha, na segunda metade do século XVIII", d: "A mecanização e o sistema fabril aparecem primeiro ali e depois se espalham para a Europa continental e os Estados Unidos ao longo do século XIX.", tipo: "fato", src: ["hobsbawm-era", "ashton"] },
+    { t: "A máquina a vapor libertou a produção da força da água", d: "O aperfeiçoamento da máquina a vapor por James Watt, a partir da década de 1760, permitiu instalar fábricas longe de rios e ampliou o uso do carvão.", tipo: "fato", src: ["ashton"] },
+    { t: "Mecanização da fiação e da tecelagem", d: "Invenções como a spinning jenny e o tear mecânico multiplicaram a produtividade têxtil e reduziram a necessidade de trabalho especializado.", tipo: "fato", src: ["hobsbawm-era"] },
+    { t: "Nasce o sistema fabril e o operariado industrial", d: "O trabalho passa a ser pago por salário, em horários fixos e sob a disciplina da fábrica, o que reorganiza a vida familiar e urbana.", tipo: "fato", src: ["thompson"] },
+    { t: "Por que começou justamente na Grã-Bretanha?", d: "Há explicações baseadas em recursos (carvão), instituições, comércio colonial, cultura científica e custo relativo do trabalho. Nenhuma delas é aceita de modo unânime.", tipo: "interpretacao", src: ["ashton", "hobsbawm-era"] },
+    { t: "O padrão de vida dos trabalhadores melhorou ou piorou?", d: "O chamado debate do padrão de vida opõe autores que veem piora nas primeiras décadas a outros que veem melhoria gradual. A resposta depende dos indicadores e do período escolhidos.", tipo: "controverso", src: ["thompson", "hobsbawm-era"] },
+    { t: "Hipótese: energia barata e salários altos favoreceram as máquinas", d: "Alguns pesquisadores sustentam que o carvão barato, combinado com salários relativamente altos, tornou rentável trocar trabalho por máquinas. A hipótese segue em discussão.", tipo: "hipotese", src: [] },
+    { t: "A industrialização foi um progresso inevitável", d: "É uma opinião comum em narrativas de progresso. A história mostra caminhos variados e custos sociais e ambientais, o que faz disso uma avaliação e não um fato.", tipo: "opiniao", src: [] }
+  ],
+  related: [{ id: "capitalismo" }, { id: "mais-valia" }, { label: "Iluminismo" }, { label: "Urbanização" }, { label: "Movimento ludista" }],
+  fontesAcad: true,
+  aprofundar: {
+    detalhada: ["A industrialização britânica combinou quatro movimentos: a mecanização de tarefas (sobretudo na fiação e na tecelagem), o uso de energia de combustíveis fósseis, a organização do trabalho em fábricas e a expansão do transporte (canais e, depois, ferrovias).", "Esses movimentos se reforçaram: mais carvão exigia máquinas para bombear a água das minas, o que estimulou a máquina a vapor, que passou a ser aplicada em fábricas e depois em locomotivas."],
+    historico: ["Costuma-se falar em uma primeira fase (por volta de 1760 a 1830), baseada em carvão, ferro e têxteis, e em uma segunda fase (a partir de cerca de 1870), marcada por aço, eletricidade, química e petróleo.", "As datas são convenções: historiadores debatem quando o processo começa e se faz sentido chamá-lo de revolução, já que o crescimento foi gradual."],
+    exemplos: ["Uma oficina que tecia a mão passa a competir com uma fábrica movida a vapor que produz muito mais tecido por hora. Muitos artesãos acabam buscando emprego na própria fábrica.", "Uma vila agrícola cresce como cidade operária ao redor de uma fábrica, com moradias apertadas e problemas de saneamento."],
+    interpretacoes: ["Visão liberal clássica: a industrialização elevou a produtividade e, no longo prazo, a renda.", "Visão marxista: a industrialização consolidou a relação entre capitalistas e assalariados e uma nova forma de exploração do trabalho.", "Visões ambientais: destacam a ligação entre combustíveis fósseis e as mudanças climáticas posteriores."],
+    vantagens: ["Vantagens frequentemente apontadas: aumento da produtividade, queda de preços de bens, novas tecnologias e crescimento econômico no longo prazo.", "Desvantagens frequentemente apontadas: condições duras de trabalho, trabalho infantil, urbanização desordenada, poluição e desigualdade."],
+    controversias: ["Debate sobre o padrão de vida dos trabalhadores (otimistas versus pessimistas).", "Debate sobre as causas: recursos, instituições, cultura ou acaso histórico.", "Debate sobre o papel do algodão produzido com trabalho escravo no Atlântico como insumo da indústria têxtil."],
+    relacoes: ["Capitalismo: a industrialização é um momento central da consolidação do capitalismo industrial.", "Mais-valia: conceito de Marx para analisar a produção do lucro no trabalho fabril.", "Urbanização, imperialismo e movimentos operários também se ligam diretamente ao tema."]
+  }
+},
+"capitalismo": {
+  id: "capitalismo", titulo: "Capitalismo", area: "Política",
+  tags: ["economia", "mercado", "trabalho", "capitalismo"],
+  keywords: ["capitalismo", "capitalista", "mercado livre", "adam smith", "livre mercado"],
+  entenda: "Capitalismo é um sistema econômico em que os meios de produção (terra, fábricas, máquinas, capital) são, em geral, de propriedade privada, a produção se orienta para o mercado e para o lucro, e a maioria das pessoas trabalha por salário. Ele convive com diferentes graus de intervenção do Estado, o que gera modelos bem distintos entre países.",
+  contexto: [
+    "Práticas de comércio e de crédito existem há séculos, mas muitos historiadores situam a consolidação do capitalismo industrial entre os séculos XVIII e XIX, ligada à Revolução Industrial.",
+    "O conceito foi elaborado por vários autores: Adam Smith analisou o funcionamento dos mercados, Karl Marx fez a crítica do sistema e Max Weber investigou suas bases culturais."],
+  pontos: [
+    { t: "Propriedade privada dos meios de produção", d: "É uma característica central do sistema, mesmo quando o Estado regula ou possui empresas.", tipo: "fato", src: ["smith", "marx"] },
+    { t: "Trabalho assalariado e mercado", d: "A maioria dos trabalhadores vende sua força de trabalho em troca de salário, e os preços se formam, em boa parte, em mercados.", tipo: "fato", src: ["marx"] },
+    { t: "Adam Smith e a mão invisível", d: "Smith defendeu que a busca de interesses individuais, em mercados competitivos, pode gerar benefícios coletivos. O alcance exato dessa ideia é discutido pelos intérpretes.", tipo: "interpretacao", src: ["smith"] },
+    { t: "Marx e a crítica da exploração", d: "Para Marx, o lucro vem de trabalho excedente não pago, conceito que ele chamou de mais-valia. É a leitura de um autor, não um consenso entre economistas.", tipo: "interpretacao", src: ["marx"] },
+    { t: "Weber e as bases culturais", d: "Weber sugeriu relações entre a ética protestante e o espírito do capitalismo moderno. A tese é influente, mas muito debatida.", tipo: "controverso", src: ["weber"] },
+    { t: "O capitalismo reduz ou aumenta a desigualdade?", d: "Há evidências e interpretações divergentes, dependendo do país, do período e do indicador usado.", tipo: "controverso", src: [] },
+    { t: "Hipótese: mercados tendem ao equilíbrio por conta própria", d: "É uma hipótese central de parte da teoria econômica, contestada por outras correntes que apontam crises recorrentes.", tipo: "hipotese", src: [] },
+    { t: "O capitalismo é o melhor sistema possível", d: "É uma opinião política e moral, defendida por uns e rejeitada por outros. Não pode ser comprovada como fato.", tipo: "opiniao", src: [] }
+  ],
+  related: [{ id: "revolucao-industrial" }, { id: "mais-valia" }, { label: "Neoliberalismo" }, { label: "Karl Marx" }, { label: "Adam Smith" }],
+  fontesAcad: true,
+  aprofundar: {
+    detalhada: ["O funcionamento básico: empresas investem capital para produzir bens e serviços, contratam trabalhadores, vendem em mercados e buscam lucro. Parte do lucro é reinvestida, o que gera a acumulação de capital e o crescimento.", "A competição entre empresas pressiona por inovação e por redução de custos, mas também pode levar à concentração e a crises."],
+    historico: ["Do mercantilismo (séculos XVI a XVIII) ao capitalismo industrial (séculos XVIII e XIX), ao capitalismo financeiro e monopolista (final do século XIX) e às discussões sobre o capitalismo contemporâneo e globalizado.", "No século XX, o Estado de bem-estar social e, mais tarde, as políticas de liberalização de mercado representaram combinações bem diferentes entre Estado e mercado."],
+    exemplos: ["Uma padaria: o dono investe em forno e ingredientes, contrata funcionários, vende pão e reinveste o lucro em um segundo ponto de venda.", "Uma grande empresa de tecnologia que levanta capital em bolsa para financiar pesquisa e expansão."],
+    interpretacoes: ["Liberal clássica: mercados competitivos coordenam melhor a economia do que o planejamento central.", "Marxista: o sistema se baseia na exploração do trabalho assalariado e produz crises e desigualdades próprias.", "Keynesiana: mercados podem falhar e exigem políticas públicas para estabilizar a economia."],
+    vantagens: ["Vantagens frequentemente apontadas: incentivo à inovação, eficiência na alocação de recursos, liberdade de iniciativa e crescimento.", "Desvantagens frequentemente apontadas: desigualdade, ciclos de crise, concentração de poder econômico e impactos ambientais."],
+    controversias: ["Relação entre capitalismo e desigualdade.", "Papel do Estado na economia.", "Se o capitalismo é compatível com sustentabilidade ambiental."],
+    relacoes: ["Revolução Industrial: contexto histórico de consolidação.", "Mais-valia: conceito central da crítica marxista.", "Neoliberalismo: corrente que defende menos intervenção estatal e mais mercado."]
+  }
+},
+"mais-valia": {
+  id: "mais-valia", titulo: "Mais-valia", area: "Política",
+  tags: ["economia", "trabalho", "capitalismo", "Marx"],
+  keywords: ["mais valia", "mais-valia", "karl marx", "marx", "exploracao do trabalho"],
+  entenda: "Mais-valia é um conceito de Karl Marx para explicar a origem do lucro no capitalismo: é a diferença entre o valor que o trabalho produz e o valor pago ao trabalhador como salário.",
+  contexto: [
+    "O conceito aparece em O Capital (1867) e faz parte da crítica de Marx à economia política clássica.",
+    "Ele se apoia na teoria do valor-trabalho, segundo a qual o valor das mercadorias está ligado ao tempo de trabalho socialmente necessário para produzi-las."],
+  pontos: [
+    { t: "Definição segundo Marx", d: "O trabalhador produz, em parte da jornada, o equivalente ao próprio salário e, no restante, um valor excedente apropriado pelo capitalista.", tipo: "interpretacao", src: ["marx"] },
+    { t: "Mais-valia absoluta e relativa", d: "Marx distingue a mais-valia obtida pelo aumento da jornada (absoluta) da obtida pelo aumento da produtividade, que reduz o tempo de trabalho necessário (relativa).", tipo: "fato", src: ["marx"] },
+    { t: "A teoria do valor-trabalho é contestada", d: "Correntes econômicas posteriores, como a marginalista, propõem outras explicações para o valor e para o lucro.", tipo: "controverso", src: [] }
+  ],
+  related: [{ id: "capitalismo" }, { id: "revolucao-industrial" }, { label: "Karl Marx" }],
+  fontesAcad: true,
+  aprofundar: {
+    detalhada: ["Se uma jornada tem 8 horas e o trabalhador produz o valor do seu salário em 4, as outras 4 horas produzem mais-valia, nessa leitura marxista."],
+    historico: ["O conceito foi formulado por Marx em meados do século XIX, num contexto de industrialização britânica e de longas jornadas de trabalho."],
+    exemplos: ["Uma fábrica de camisas: o valor das camisas produzidas além do necessário para pagar salários e custos corresponderia, para Marx, à mais-valia."],
+    interpretacoes: ["Marxista: é a chave para entender a exploração no capitalismo.", "Economia convencional: o lucro é explicado por outros fatores, como risco, capital e inovação."],
+    vantagens: ["Não se aplica de forma direta: mais-valia é um conceito analítico, não uma política ou tecnologia com prós e contras."],
+    controversias: ["Validade da teoria do valor-trabalho.", "Se o conceito explica o lucro nas economias atuais, com serviços e tecnologia."],
+    relacoes: ["Capitalismo: sistema que o conceito pretende explicar.", "Revolução Industrial: contexto histórico em que Marx formulou a teoria."]
+  }
+},
+"psicologia": {
+  id: "psicologia", titulo: "Origem da psicologia", area: "Psicologia",
+  tags: ["mente", "ciência", "história da ciência", "comportamento"],
+  keywords: ["psicologia", "psicanalise", "freud", "wundt", "behaviorismo", "origem da psicologia"],
+  entenda: "A psicologia é o estudo do comportamento e dos processos mentais, como percepção, memória, emoção e pensamento. Como disciplina científica independente, ela se consolida no fim do século XIX, a partir de questões antigas da filosofia e de métodos novos da fisiologia.",
+  contexto: [
+    "Perguntas sobre a mente e a alma já aparecem na filosofia antiga. No século XIX, a fisiologia experimental passou a medir reações sensoriais e tempos de resposta, abrindo caminho para estudar a mente de modo experimental.",
+    "No começo do século XX coexistiam abordagens muito diferentes, como o estudo da consciência, a psicanálise e o behaviorismo."],
+  pontos: [
+    { t: "O laboratório de Wundt, em Leipzig, em 1879", d: "Wilhelm Wundt fundou em Leipzig um laboratório de psicologia experimental, frequentemente citado como marco inicial da disciplina.", tipo: "fato", src: ["wundt"] },
+    { t: "O marco de origem é uma convenção", d: "Há historiadores que apontam outros começos, como os trabalhos de Fechner ou de William James. Escolher uma data única é uma decisão de interpretação.", tipo: "interpretacao", src: ["james"] },
+    { t: "William James publica Os Princípios de Psicologia, em 1890", d: "A obra foi muito influente e ajudou a consolidar a psicologia como campo de estudo, sobretudo nos Estados Unidos.", tipo: "fato", src: ["james"] },
+    { t: "Freud e a psicanálise", d: "Sigmund Freud publicou A Interpretação dos Sonhos em 1899 (datada de 1900) e desenvolveu a psicanálise, que enfatiza processos inconscientes.", tipo: "fato", src: ["freud"] },
+    { t: "Behaviorismo, em 1913", d: "John B. Watson publicou um artigo defendendo que a psicologia deveria estudar o comportamento observável, o que impulsionou o behaviorismo.", tipo: "fato", src: ["watson"] },
+    { t: "A chamada revolução cognitiva", d: "A partir dos anos 1950 e 1960, a psicologia cognitiva voltou a estudar processos mentais internos. O termo revolução cognitiva é usado por muitos autores, mas alguns historiadores o consideram exagerado.", tipo: "interpretacao", src: [] },
+    { t: "A psicanálise é ciência?", d: "Há debate antigo sobre se suas teorias podem ser testadas e refutadas e sobre o peso das evidências clínicas. Defensores e críticos usam critérios diferentes de cientificidade.", tipo: "controverso", src: [] },
+    { t: "Hipótese: processos mentais podem ser entendidos como computação", d: "É uma hipótese influente na ciência cognitiva, discutida por filósofos e cientistas.", tipo: "hipotese", src: [] },
+    { t: "Só a psicologia experimental é psicologia de verdade", d: "É uma opinião sobre o que conta como psicologia. Há várias tradições legítimas de pesquisa e de prática.", tipo: "opiniao", src: [] }
+  ],
+  related: [{ label: "Psicanálise" }, { label: "Behaviorismo" }, { label: "Neurociência" }, { label: "Filosofia da mente" }],
+  fontesAcad: true,
+  aprofundar: {
+    detalhada: ["Podem-se distinguir correntes por seu objeto: a consciência (estruturalismo e funcionalismo), o inconsciente (psicanálise), o comportamento (behaviorismo) e o processamento de informação (psicologia cognitiva).", "Cada corrente criou seus métodos: introspecção controlada, observação clínica, experimentos com condicionamento, modelos computacionais."],
+    historico: ["Do século XIX (fisiologia e filosofia) ao século XX (grandes escolas) e ao século XXI (neurociência cognitiva e psicologia baseada em evidências).", "No Brasil, a psicologia se desenvolveu em instituições de ensino e de saúde ao longo do século XX e foi regulamentada como profissão em 1962."],
+    exemplos: ["Um experimento de tempo de reação: medir quanto tempo uma pessoa leva para apertar um botão ao ouvir um som, como nos primeiros laboratórios.", "Uma sessão de terapia psicanalítica, em que associação livre e interpretação são as ferramentas principais."],
+    interpretacoes: ["Histórias internas da disciplina contam a origem como a passagem da filosofia à ciência.", "Histórias críticas destacam o papel de instituições, de contextos sociais e de interesses profissionais."],
+    vantagens: ["Vantagens frequentemente apontadas das abordagens experimentais: controle e replicabilidade. Das abordagens clínicas: profundidade e atenção ao caso individual.", "Limitações apontadas: experimentos podem simplificar demais; estudos de caso são difíceis de generalizar."],
+    controversias: ["Cientificidade da psicanálise.", "Crise de replicação em partes da psicologia experimental.", "Limites de explicar a mente só pelo cérebro."],
+    relacoes: ["Filosofia da mente, neurociência, educação e sociologia dialogam com a psicologia."]
+  }
+},
+"historia-brasil": {
+  id: "historia-brasil", titulo: "História do Brasil: da colônia à Independência", area: "História",
+  tags: ["Brasil", "colonização", "escravidão", "Independência"],
+  keywords: ["historia do brasil", "brasil colonia", "colonia", "colonizacao", "independencia", "cabral", "capitanias", "brasil"],
+  entenda: "O período colonial brasileiro vai de 1500 a 1822: foi marcado pela ocupação portuguesa, por uma economia voltada à exportação (pau-brasil, açúcar, ouro), pela escravidão indígena e africana e por um processo político que levou à Independência, em 1822.",
+  contexto: [
+    "Portugal organizou a colônia por meio de capitanias e depois de um governo-geral, buscando defender o território e explorar suas riquezas.",
+    "A mão de obra escravizada de africanos e indígenas sustentou os principais ciclos econômicos. A vinda da corte portuguesa, em 1808, mudou a posição do Brasil dentro do império português."],
+  pontos: [
+    { t: "1500: chegada da expedição de Cabral", d: "A frota comandada por Pedro Álvares Cabral chegou ao litoral da atual Bahia em abril de 1500.", tipo: "fato", src: ["fausto"] },
+    { t: "Capitanias hereditárias (1534) e governo-geral (1549)", d: "O rei dividiu o território em capitanias entregues a donatários e, depois, criou o governo-geral para centralizar a administração.", tipo: "fato", src: ["fausto"] },
+    { t: "Economia de exportação: pau-brasil, açúcar e ouro", d: "A economia colonial dependia da venda de produtos para o mercado europeu, com destaque para o açúcar nos séculos XVI e XVII e a mineração no século XVIII.", tipo: "fato", src: ["furtado", "prado"] },
+    { t: "A escravidão sustentou a economia colonial", d: "Milhões de africanos foram trazidos à força para o Brasil, e a escravização de indígenas também foi praticada.", tipo: "fato", src: ["fausto", "furtado"] },
+    { t: "O sentido da colonização", d: "Caio Prado Júnior interpretou a colonização como orientada a fornecer produtos tropicais ao comércio europeu. É uma leitura influente, mas discutida por outros historiadores.", tipo: "interpretacao", src: ["prado"] },
+    { t: "1808: a corte portuguesa chega ao Rio de Janeiro", d: "Fugindo das tropas de Napoleão, a família real e a corte transferiram-se para o Brasil, que passou a ser sede do governo português.", tipo: "fato", src: ["fausto"] },
+    { t: "7 de setembro de 1822: a Independência", d: "Dom Pedro I proclamou a independência do Brasil em relação a Portugal.", tipo: "fato", src: ["fausto"] },
+    { t: "A Independência foi ruptura ou continuidade?", d: "Parte dos historiadores enfatiza a continuidade (monarquia, escravidão e elites mantidas), outros destacam as mudanças e as disputas do período.", tipo: "controverso", src: ["fausto", "holanda"] },
+    { t: "Um único herói fez a Independência", d: "Atribuir o protagonismo a uma só figura é uma avaliação valorativa, e não um fato bem documentado.", tipo: "opiniao", src: [] }
+  ],
+  related: [{ label: "Escravidão no Brasil" }, { label: "Império do Brasil" }, { label: "Economia colonial" }],
+  fontesAcad: true,
+  aprofundar: {
+    detalhada: ["A economia colonial se organizou em ciclos: extração de pau-brasil, açúcar no Nordeste, mineração em Minas Gerais, Goiás e Mato Grosso. Cada ciclo moldou regiões, cidades e hierarquias sociais.", "A sociedade era hierarquizada, com grande população escravizada, trabalhadores livres pobres e uma elite de proprietários e comerciantes."],
+    historico: ["1500: chegada. 1534: capitanias. 1549: governo-geral. Século XVII: açúcar e invasões holandesas. Século XVIII: ouro. 1808: vinda da corte. 1822: Independência."],
+    exemplos: ["Um engenho de açúcar: terra, moenda, casa-grande e senzala, com produção voltada à exportação.", "Uma cidade mineradora em Minas Gerais, com administração controlada pela Coroa e cobrança de tributos sobre o ouro."],
+    interpretacoes: ["Interpretações do sentido da colonização (Caio Prado Júnior), da formação econômica (Celso Furtado) e da herança cultural (Sérgio Buarque de Holanda) oferecem leituras diferentes da mesma história."],
+    vantagens: ["Não se aplica de forma direta: este é um tema histórico, e não uma política ou tecnologia com prós e contras."],
+    controversias: ["Independência como ruptura ou continuidade.", "Peso da escravidão na formação da sociedade brasileira.", "Como lembrar e ensinar o período colonial."],
+    relacoes: ["Escravidão no Brasil, Império do Brasil e economia colonial são os temas mais próximos."]
+  }
+}
+};
+
+/* Perguntas para verificar a compreensão (Memória Viva) */
+const QUIZ = {
+  "revolucao-industrial": [
+    { q: "Explique com suas palavras por que a máquina a vapor foi importante para a industrialização.", pontos: ["Permitiu instalar fábricas longe de rios", "Ampliou o uso do carvão como energia", "Aumentou a produção e foi aplicada a outros setores"] },
+    { q: "Por que a Revolução Industrial começou na Grã-Bretanha? Há consenso sobre isso?", pontos: ["Cita fatores como carvão, capital, mercados ou instituições", "Reconhece que historiadores discordam sobre o peso de cada fator"] }
+  ],
+  "capitalismo": [
+    { q: "Quais são duas características centrais do capitalismo?", pontos: ["Propriedade privada dos meios de produção", "Trabalho assalariado e produção para o mercado"] },
+    { q: "Qual a diferença entre a visão de Adam Smith e a de Karl Marx sobre o sistema?", pontos: ["Smith enfatiza mercados competitivos e benefícios coletivos", "Marx enfatiza exploração do trabalho e mais-valia"] }
+  ],
+  "mais-valia": [
+    { q: "O que é mais-valia e por que ela é uma interpretação, e não um fato aceito por todos?", pontos: ["Diferença entre valor produzido e salário pago", "Depende da teoria do valor-trabalho, que é contestada"] }
+  ],
+  "psicologia": [
+    { q: "O que significa dizer que o marco de origem da psicologia é uma convenção?", pontos: ["Cita o laboratório de Wundt em 1879 como marco frequente", "Reconhece que outros começos poderiam ser escolhidos"] },
+    { q: "Cite duas correntes do início do século XX e o que cada uma estudava.", pontos: ["Psicanálise: inconsciente", "Behaviorismo: comportamento observável"] }
+  ],
+  "historia-brasil": [
+    { q: "Quais foram os principais ciclos econômicos do Brasil colonial e como se ligavam à escravidão?", pontos: ["Pau-brasil, açúcar e ouro", "Escravidão de africanos e indígenas sustentou a produção"] },
+    { q: "A Independência foi ruptura ou continuidade? Explique os dois lados.", pontos: ["Continuidade: monarquia, escravidão e elites", "Ruptura: fim da dependência política de Portugal"] }
+  ]
+};
+
+const AREAS = ["História", "Filosofia", "Psicologia", "Política", "Ciência", "Estudos pessoais"];
+
+/* ---------- 3. SERVIÇOS (camada de integração trocável) ---------- */
+const norm = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+function matchTopic(q) {
+  const n = norm(q); let best = null, bs = 0;
+  for (const t of Object.values(TOPICS)) {
+    let sc = 0;
+    t.keywords.forEach(k => { if (n.includes(k)) sc += k.length; });
+    if (norm(t.titulo) && n.includes(norm(t.titulo))) sc += 20;
+    if (sc > bs) { bs = sc; best = t; }
+  }
+  return best;
+}
+
+/* 1) Serviço de pesquisa externa */
+class SearchProvider { async search() { throw new Error("não implementado"); } }
+class DemoSearchProvider extends SearchProvider {
+  constructor() { super(); this.id = "demo"; this.label = "Demonstração (sem consulta externa)"; this.real = false; }
+  async search(query, { mode }) {
+    const t = matchTopic(query);
+    return { providerId: this.id, real: false, executedAt: Date.now(), topicId: t ? t.id : null, mode, query,
+      rawSources: t ? (mode === "academica" ? academicSlots(t) : (t.pontos.flatMap(p => p.src).filter((v, i, a) => a.indexOf(v) === i)).map(id => ({ id, ...SOURCES[id] }))) : [] };
+  }
+}
+class RemoteSearchProvider extends SearchProvider {      // ponto de integração futuro (web, Crossref, repositórios...)
+  constructor(id, label) { super(); this.id = id; this.label = label; this.real = true; this.configured = false; }
+  async search(query, opts) {
+    const r = await fetch(CONFIG.backendBase + "/search/" + this.id, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query, ...opts }) });
+    if (!r.ok) throw new Error("Falha no provedor " + this.id);
+    return r.json();
+  }
+}
+function academicSlots(t) {
+  return [
+    { id: "acad-1", tipo: "Artigo em periódico (exemplo ilustrativo)", instituicao: "—", titulo: "Exemplo ilustrativo de artigo acadêmico sobre: " + t.titulo, autor: "—", data: "—", slot: true },
+    { id: "acad-2", tipo: "Tese ou dissertação em repositório universitário (exemplo ilustrativo)", instituicao: "—", titulo: "Exemplo ilustrativo de pesquisa universitária sobre: " + t.titulo, autor: "—", data: "—", slot: true },
+    { id: "acad-3", tipo: "Registro com DOI via Crossref (exemplo ilustrativo)", instituicao: "—", titulo: "Exemplo ilustrativo de metadados Crossref sobre: " + t.titulo, autor: "—", data: "—", slot: true }
+  ];
+}
+const SearchProviders = {
+  demo: new DemoSearchProvider(),
+  web: new RemoteSearchProvider("web", "Busca na web (API a integrar)"),
+  crossref: new RemoteSearchProvider("crossref", "Crossref (API a integrar)")
+};
+
+/* 2) Coleta e organização dos resultados */
+const Collector = {
+  organize(raw) {
+    const seen = new Set(), items = [];
+    raw.rawSources.forEach(s => { const k = s.id; if (!seen.has(k)) { seen.add(k); items.push(s); } });
+    return { ...raw, sources: items };
+  }
+};
+
+/* 3) Análise e síntese pela IA */
+class AIProvider { async synthesize() { throw new Error("não implementado"); } }
+class DemoAIProvider extends AIProvider {
+  constructor() { super(); this.id = "demo"; this.label = "Texto pré-preparado (nenhuma IA foi chamada)"; this.real = false; }
+  async synthesize(organized) {
+    const t = organized.topicId ? TOPICS[organized.topicId] : null;
+    return t ? { topicId: t.id, entenda: t.entenda, contexto: t.contexto, pontos: t.pontos, related: t.related } : null;
+  }
+}
+const AIProviders = { demo: new DemoAIProvider() };
+
+/* 4) Verificação e armazenamento das referências */
+const References = {
+  verify(sources) {
+    return sources.map(s => ({ ...s, verificacao: { consultada: false, status: "não consultada nesta demonstração", url: s.url || null } }));
+  }
+};
+
+/* 5) Pipeline (apresentação fica nas telas) */
+const Pipeline = {
+  async run(query, mode) {
+    const search = SearchProviders[CONFIG.providers.search], ai = AIProviders[CONFIG.providers.ai];
+    const raw = await search.search(query, { mode });
+    const organized = Collector.organize(raw);
+    const answer = await ai.synthesize(organized);
+    const sources = References.verify(organized.sources);
+    return { query, mode, answer, sources, meta: { searchProvider: search.label, aiProvider: ai.label, real: search.real && ai.real, executedAt: raw.executedAt } };
+  }
+};
+</script>
+<script>
+"use strict";
+/* ---------- 4. STORE (armazenamento local: não é conta nem sincronização na nuvem) ---------- */
+const DAY = 86400000;
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const nl2p = a => (Array.isArray(a) ? a : [a]).map(p => "<p>" + esc(p) + "</p>").join("");
+const ESTADOS = { guardado: "Guardado", estudando: "Estudando", compreendido: "Compreendido", revisar: "Quero revisar" };
+const ESTADO_HINT = { guardado: "estudar depois", estudando: "estou aprendendo", compreendido: "consigo explicar", revisar: "preciso voltar ao assunto" };
+
+function seed() {
+  const now = Date.now();
+  const T = TOPICS;
+  return {
+    v: 1,
+    settings: { theme: "light", themeV2: true, fontScale: 1, mode: "geral", sources: { wikipedia: true, crossref: true } },
+    notebooks: [
+      { id: "nb-hist", nome: "História", desc: "Anotações de história geral e do Brasil.", cats: ["Séculos XVIII e XIX", "Brasil"], created: now - 10 * DAY, demo: true },
+      { id: "nb-pol", nome: "Política", desc: "Economia e sociedade.", cats: ["Economia"], created: now - 9 * DAY, demo: true },
+      { id: "nb-pess", nome: "Estudos pessoais", desc: "Ideias soltas e dúvidas.", cats: [], created: now - 3 * DAY, demo: true }
+    ],
+    notes: [
+      { id: "n1", nb: "nb-hist", cat: "Séculos XVIII e XIX", titulo: "Revolução Industrial: ideia geral", kind: "nota",
+        fonte: { original: T["revolucao-industrial"].entenda, texto: T["revolucao-industrial"].entenda, refs: ["hobsbawm-era", "ashton"], topicId: "revolucao-industrial" },
+        texto: "Para lembrar: começou na Grã-Bretanha e o carvão foi essencial.", comentarios: [], estado: "estudando", created: now - 2 * DAY, updated: now - 2 * DAY, demo: true },
+      { id: "n2", nb: "nb-pol", cat: "Economia", titulo: "Capitalismo: propriedade privada e trabalho assalariado", kind: "nota",
+        fonte: { original: T["capitalismo"].pontos[0].d, texto: T["capitalismo"].pontos[0].d, refs: ["smith", "marx"], topicId: "capitalismo" },
+        texto: "", comentarios: [], estado: "revisar", created: now - 9 * DAY, updated: now - 9 * DAY, demo: true },
+      { id: "n3", nb: "nb-hist", cat: "", titulo: "Debate sobre o padrão de vida dos trabalhadores", kind: "nota",
+        fonte: { original: T["revolucao-industrial"].pontos[5].d, texto: T["revolucao-industrial"].pontos[5].d, refs: ["thompson"], topicId: "revolucao-industrial" },
+        texto: "Preciso entender melhor os dois lados do debate.", comentarios: [], estado: "guardado", created: now - 2 * DAY, updated: now - 2 * DAY, demo: true }
+    ],
+    history: [
+      { id: "h1", q: "Como funciona o capitalismo?", topicId: "capitalismo", mode: "geral", ts: now - 9 * DAY, matched: true, demo: true },
+      { id: "h2", q: "O que é mais-valia?", topicId: "mais-valia", mode: "geral", ts: now - 8 * DAY, matched: true, demo: true },
+      { id: "h3", q: "O que foi a Revolução Industrial?", topicId: "revolucao-industrial", mode: "geral", ts: now - 2 * DAY, matched: true, demo: true }
+    ],
+    memory: { quiz: {}, wishlist: [] }
+  };
+}
+const Store = {
+  state: null,
+  ok: true,
+  load() {
+    try { const raw = localStorage.getItem(CONFIG.storageKey); if (raw) { this.state = JSON.parse(raw); if (!this.state || this.state.v !== 1) throw 0; const st = this.state.settings; if (!st.themeV2) { st.themeV2 = true; if (st.theme === "dark") st.theme = "light"; } if (!st.sources) st.sources = { wikipedia: true, crossref: true }; return; } } catch (e) { /* segue para o seed */ }
+    this.state = seed();
+  },
+  save() { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(this.state)); } catch (e) { this.ok = false; } }
+};
+Store.load();
+const S = () => Store.state;
+const getNb = id => S().notebooks.find(n => n.id === id);
+const getNote = id => S().notes.find(n => n.id === id);
+const notesOf = id => S().notes.filter(n => n.nb === id);
+
+/* ---------- helpers de dados ---------- */
+function fmtDate(ts) { return new Date(ts).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }); }
+function daysAgo(ts) { const d = Math.floor((Date.now() - ts) / DAY); return d <= 0 ? "hoje" : d === 1 ? "ontem" : "há " + d + " dias"; }
+function studiedTopics() {
+  const m = new Map();
+  S().history.filter(h => h.matched && h.topicId).forEach(h => { const c = m.get(h.topicId); if (!c || h.ts > c) m.set(h.topicId, h.ts); });
+  S().notes.forEach(n => { const id = n.fonte && n.fonte.topicId; if (id && !m.has(id)) m.set(id, n.updated || n.created); });
+  return [...m.entries()].map(([id, ts]) => ({ id, ts, t: TOPICS[id] })).filter(x => x.t).sort((a, b) => b.ts - a.ts);
+}
+function suggestNext() {
+  const studied = new Set(studiedTopics().map(x => x.id)), cand = new Map();
+  studiedTopics().forEach(({ t }) => t.related.forEach(r => {
+    const key = r.id || r.label; if (r.id && studied.has(r.id)) return;
+    const c = cand.get(key) || { key, id: r.id || null, label: r.id ? TOPICS[r.id].titulo : r.label, from: [] };
+    c.from.push(t.titulo); cand.set(key, c);
+  }));
+  return [...cand.values()].sort((a, b) => b.from.length - a.from.length);
+}
+function reviewList() {
+  const out = [];
+  S().notes.filter(n => n.estado === "revisar").forEach(n => out.push({ kind: "nota", note: n, why: "Marcada por você como “Quero revisar”." }));
+  studiedTopics().forEach(({ id, ts, t }) => {
+    const d = Math.floor((Date.now() - ts) / DAY);
+    const compreendido = S().notes.some(n => n.fonte && n.fonte.topicId === id && n.estado === "compreendido");
+    if (d >= 7 && !compreendido) out.push({ kind: "assunto", topic: t, why: "Estudado " + daysAgo(ts) + ", sem nenhuma anotação marcada como “Compreendido”." });
+  });
+  return out;
+}
+function sentences(t) { return (t || "").replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).filter(Boolean); }
+function tagsOfNote(n) { const t = n.fonte && n.fonte.topicId && TOPICS[n.fonte.topicId]; return t ? t.tags : []; }
+</script>
+<script>
+"use strict";
+/* ---------- 5. UI: estado, roteador, helpers ---------- */
+const VIEWS = ["inicio", "painel", "pesquisa", "resultados", "aprofundar", "fontes", "memoria", "historico", "cadernos", "caderno", "editar", "materiais", "configuracoes"];
+const UI = { view: "inicio", params: {}, stack: [], result: null, trail: [], depth: "detalhada", confirmCb: null, material: null, cardIdx: 0, cardFlip: false, sel: {} };
+const GROUP = { inicio: "inicio", painel: "painel", pesquisa: "pesquisa", resultados: "pesquisa", aprofundar: "pesquisa", fontes: "pesquisa", memoria: "memoria", historico: "historico", cadernos: "cadernos", caderno: "cadernos", editar: "cadernos", materiais: "materiais", configuracoes: "configuracoes" };
+const IC = {
+  home: '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+  hist: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  map: '<svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+  nb: '<svg viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2z"/><path d="M9 8h6M9 12h6"/></svg>',
+  chart: '<svg viewBox="0 0 24 24"><path d="M4 20V12M10 20V7M16 20v-5M22 20H2"/></svg>',
+  mem: '<svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 8l8 0M7 9l4 7M17 10l-4 6"/></svg>',
+  cap: '<svg viewBox="0 0 24 24"><path d="M4 6l8-3 8 3-8 3z"/><path d="M6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.3l2-1.5-2-3.4-2.3 1a7 7 0 00-2.2-1.3L14 3h-4l-.4 2.5a7 7 0 00-2.2 1.3l-2.3-1-2 3.4 2 1.5A7 7 0 005 12c0 .4 0 .9.1 1.3l-2 1.5 2 3.4 2.3-1a7 7 0 002.2 1.3L10 21h4l.4-2.5a7 7 0 002.2-1.3l2.3 1 2-3.4-2-1.5c.1-.4.1-.9.1-1.3z"/></svg>'
+};
+const NAV = [
+  ["inicio", "Início", IC.home],
+  ["historico", "Histórico", IC.hist],
+  ["pesquisa", "Descobertas", IC.map],
+  ["cadernos", "Cadernos", IC.nb],
+  ["painel", "Progresso", IC.chart],
+  ["memoria", "Memória Viva", IC.mem],
+  ["materiais", "Materiais de estudo", IC.cap],
+  ["configuracoes", "Configurações", IC.gear]
+];
+const MOB = ["inicio", "historico", "pesquisa", "cadernos", "painel"];
+const LOGO = '<svg viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="40" r="31" fill="#1f86b5"/><path d="M60 9a31 31 0 0131 31H60z" fill="#4fb3d6" opacity=".5"/><path d="M42 24c6-5 14-5 18 0 3 4-2 8-6 9-5 1-8 5-6 9 2 3-1 7-5 5-6-4-9-14-1-23z" fill="#8cc79a"/><path d="M66 38c5-3 12-1 14 4 2 5-2 12-8 14-4 1-6-3-5-6 1-3-3-5-1-12z" fill="#8cc79a"/><path d="M6 68Q34 58 60 72Q86 58 114 68L114 78Q86 68 60 83Q34 68 6 78Z" fill="#d9a233"/><path d="M12 68Q36 61 60 73Q84 61 108 68L108 73Q84 66 60 78Q36 66 12 73Z" fill="#fff6e0"/></svg>';
+
+function resolveTheme() { const t = S().settings.theme; return t === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : t; }
+function toast(msg) { const el = document.createElement("div"); el.className = "toast"; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2600); }
+function modal(title, body) {
+  $("#layer").innerHTML = '<div class="mbk" data-a="mbk"><div class="mdl" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><h2>' + esc(title) + "</h2>" + body + "</div></div>";
+  const f = $("#layer input[type=text],#layer textarea"); if (f) f.focus();
+}
+function closeModal() { $("#layer").innerHTML = ""; }
+function confirmBox(msg, label, cb) { UI.confirmCb = cb; modal("Confirmar", '<p>' + esc(msg) + '</p><div class="row" style="margin-top:16px"><button class="btn dg" data-a="confirmOk">' + esc(label) + '</button><button class="btn" data-a="closeModal">Cancelar</button></div>'); }
+function go(view, params, opts) {
+  if (!opts || !opts.back) { if (UI.view !== view || params) UI.stack.push({ view: UI.view, params: UI.params }); }
+  UI.view = view; UI.params = params || {};
+  try { history.replaceState(null, "", "#" + view); } catch (e) { /* ignorado no quadro do artefato */ }
+  render(false);
+}
+function back(fallback) { const p = UI.stack.pop(); if (p) go(p.view, p.params, { back: true }); else go(fallback || "painel", {}, { back: true }); }
+function guard() {
+  const need = { resultados: () => !UI.result, aprofundar: () => !UI.result, fontes: () => !UI.result, caderno: () => !(UI.params.nb && getNb(UI.params.nb)), editar: () => !(UI.params.note && curNote()) };
+  if (need[UI.view] && need[UI.view]()) { UI.view = UI.view === "caderno" || UI.view === "editar" ? "cadernos" : "pesquisa"; UI.params = {}; }
+}
+
+/* ---------- shell ---------- */
+function shell(content) {
+  const g = GROUP[UI.view];
+  const side = NAV.map(([id, l, ic]) => '<button class="nv ' + (g === id ? "on" : "") + '" data-a="nav" data-v="' + id + '">' + ic + "<span>" + l + "</span></button>").join("");
+  const mob = MOB.map(id => { const n = NAV.find(x => x[0] === id); return '<button class="' + (g === id ? "on" : "") + '" data-a="nav" data-v="' + id + '">' + n[2] + "<span>" + n[1] + "</span></button>"; }).join("");
+  return '<div class="shell"><aside class="side"><button class="logo" data-a="nav" data-v="inicio">' + LOGO + "Entenda o Mundo</button>" + side
+    + '<div style="margin-top:auto" class="xs mut">Protótipo com dados de demonstração.<br>Dados salvos só neste navegador.</div></aside><main class="main" id="main">' + content + '</main></div><nav class="bnav" aria-label="Navegação">' + mob + "</nav>";
+}
+function render(keep) {
+  guard();
+  const y = keep ? window.scrollY : 0;
+  document.documentElement.dataset.theme = resolveTheme();
+  document.documentElement.style.setProperty("--fs", S().settings.fontScale);
+  $("#app").innerHTML = shell(Views[UI.view]());
+  window.scrollTo(0, y);
+}
+
+/* ---------- componentes ---------- */
+function demoBanner(txt) { return '<div class="demo"><span aria-hidden="true">⚠</span><div><b>Dados de demonstração.</b> ' + esc(txt || "Nenhuma consulta externa foi realizada e nenhuma IA foi chamada.") + "</div></div>"; }
+function estadoSel(n) {
+  return '<select class="sm" style="width:auto;padding:5px 8px" data-c="setEstado" data-id="' + n.id + '" aria-label="Estado de aprendizagem">' + Object.entries(ESTADOS).map(([k, v]) => '<option value="' + k + '"' + (n.estado === k ? " selected" : "") + ">" + v + "</option>").join("") + "</select>";
+}
+function searchBox(val) {
+  return '<form data-form="search" class="sb" role="search"><button type="submit" aria-label="Pesquisar">' + IC.map.replace(/<svg[^>]*>.*<\/svg>/, '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>') + '</button><input type="text" id="q" placeholder="O que você quer descobrir hoje?" value="' + esc(val || "") + '" autocomplete="off" enterkeyhint="search" aria-label="Pesquisar um assunto"><button type="button" data-a="openFilter" aria-label="Escolher fontes de pesquisa"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></form>';
+}
+function topicChips() { return Object.values(TOPICS).map(t => '<button class="chip" data-a="searchTopic" data-id="' + t.id + '">' + esc(t.titulo) + "</button>").join(""); }
+function noteCard(n, opts) {
+  opts = opts || {};
+  const nbn = getNb(n.nb);
+  return '<div class="card"><div class="row sp"><h3 style="flex:1;min-width:200px">' + esc(n.titulo) + (n.demo ? ' <span class="badge" style="font-size:.6rem;color:var(--mut)">exemplo</span>' : "") + (n.classe && TIPOS[n.classe] ? ' <span class="badge tipo-' + n.classe + '" style="font-size:.6rem">' + TIPOS[n.classe][0] + '</span>' : "") + (n.kind === "material" ? ' <span class="badge" style="font-size:.6rem;color:var(--tl)">material gerado</span>' : "") + "</h3>" + estadoSel(n) + "</div>"
+    + '<div class="xs mut" style="margin:4px 0 10px">' + (opts.showNb && nbn ? esc(nbn.nome) + (n.cat ? " · " + esc(n.cat) : "") : (n.cat ? esc(n.cat) : "Sem categoria")) + " · atualizada " + daysAgo(n.updated) + "</div>"
+    + (n.fonte ? '<div class="note fonte sm"><span class="tag" style="color:var(--tl)">Da fonte' + (n.fonte.texto !== n.fonte.original ? " (editado)" : "") + "</span><div>" + esc(n.fonte.texto.length > 220 ? n.fonte.texto.slice(0, 220) + "…" : n.fonte.texto) + "</div>" + fonteLine(n) + "</div>" : "")
+    + (n.texto ? '<div class="note mine sm" style="margin-top:8px"><span class="tag" style="color:var(--ac)">Minhas observações</span><div>' + esc(n.texto.length > 220 ? n.texto.slice(0, 220) + "…" : n.texto) + "</div></div>" : "")
+    + (n.comentarios && n.comentarios.length ? '<div class="xs mut" style="margin-top:6px">' + n.comentarios.length + " comentário(s)</div>" : "")
+    + '<div class="row" style="margin-top:12px"><button class="btn sm" data-a="editNote" data-id="' + n.id + '">Editar</button><button class="btn sm" data-a="moveNote" data-id="' + n.id + '">Mover</button><button class="btn sm dg" data-a="delNote" data-id="' + n.id + '">Excluir</button></div></div>';
+}
+function graphSvg() {
+  const studied = studiedTopics(), sug = suggestNext().slice(0, 5);
+  if (!studied.length) return '<div class="empty">Pesquise um assunto para ver as conexões aparecerem aqui.</div>';
+  const nodes = [...studied.map(x => ({ key: x.id, id: x.id, label: x.t.titulo.split(":")[0], st: true })), ...sug.map(s => ({ key: s.key, id: s.id, label: s.label, st: false }))];
+  const cx = 180, cy = 150, R = 105, pos = {};
+  nodes.forEach((n, i) => { const a = (i / nodes.length) * Math.PI * 2 - Math.PI / 2; pos[n.key] = [cx + R * Math.cos(a) * 1.15, cy + R * Math.sin(a)]; });
+  let edges = "";
+  studied.forEach(({ t }) => t.related.forEach(r => { const k = r.id || r.label; if (pos[k]) edges += '<line x1="' + pos[t.id][0] + '" y1="' + pos[t.id][1] + '" x2="' + pos[k][0] + '" y2="' + pos[k][1] + '" stroke="var(--line)" stroke-width="1.6" ' + (nodes.find(n => n.key === k && !n.st) ? 'stroke-dasharray="4 4"' : "") + "/>"; }));
+  const circles = nodes.map(n => { const [x, y] = pos[n.key], lab = n.label.length > 18 ? n.label.slice(0, 17) + "…" : n.label;
+    return '<g class="nd" data-a="graphNode" data-key="' + esc(n.key) + '" data-id="' + (n.id || "") + '" data-label="' + esc(n.label) + '"><circle cx="' + x + '" cy="' + y + '" r="' + (n.st ? 11 : 9) + '" fill="' + (n.st ? "var(--ac)" : "var(--bg2)") + '" stroke="var(--ac)" stroke-width="2" ' + (n.st ? "" : 'stroke-dasharray="3 3"') + '/><text x="' + x + '" y="' + (y + 25) + '" text-anchor="middle">' + esc(lab) + "</text></g>"; }).join("");
+  return '<svg class="graph" viewBox="0 0 360 300" role="img" aria-label="Conexões entre assuntos estudados e sugeridos">' + edges + circles + "</svg>"
+    + '<div class="xs mut row" style="gap:16px"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ac)"></span> estudado</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:2px dashed var(--ac)"></span> sugerido</span></div>';
+}
+
+const Views = {};
+</script>
+<script>
+"use strict";
+const PIPE_STEPS = ["Pesquisa externa", "Coleta e organização", "Análise e síntese pela IA", "Verificação das referências", "Apresentação ao usuário"];
+
+Views.painel = function () {
+  const st = studiedTopics(), rev = reviewList(), sug = suggestNext().slice(0, 3), hist = S().history.slice().sort((a, b) => b.ts - a.ts).slice(0, 3);
+  const last = st[0];
+  const cnt = k => S().notes.filter(n => n.estado === k).length;
+  return '<h1>Progresso</h1><p class="mut">O que você guardou, o que revisar e por onde continuar.</p>'
+    + '<div class="card" style="margin-top:12px"><h3>Suas notas por estado</h3><div class="row" style="margin-top:8px">' + Object.entries(ESTADOS).map(([k, v]) => '<span class="estado e-' + k + '">' + v + ": " + cnt(k) + "</span>").join("") + '</div><div class="row" style="margin-top:12px"><button class="btn sm" data-a="nav" data-v="memoria">Memória Viva</button><button class="btn sm" data-a="nav" data-v="materiais">Materiais de estudo</button><button class="btn sm" data-a="nav" data-v="configuracoes">Configurações</button></div></div>'
+    + '<div class="grid2" style="margin-top:14px"><div class="card"><h3>Continuar de onde parou</h3>' + (last ? '<p>' + esc(last.t.titulo) + ' <span class="xs mut">(' + daysAgo(last.ts) + ')</span></p><button class="btn sm" data-a="searchTopic" data-id="' + last.id + '">Abrir</button>' : '<div class="empty">Nada estudado ainda.</div>') + "</div>"
+    + '<div class="card"><h3>Revisar</h3>' + (rev.length ? rev.slice(0, 3).map(r => '<div class="sm" style="margin-bottom:8px">' + esc(r.kind === "nota" ? r.note.titulo : r.topic.titulo) + '<div class="xs mut">' + esc(r.why) + "</div></div>").join("") + '<button class="btn sm" data-a="nav" data-v="memoria">Ver tudo em Memória Viva</button>' : '<div class="empty">Nada para revisar.</div>') + "</div></div>"
+    + '<div class="card" style="margin-top:14px"><h3>Sugestões do que estudar depois</h3>' + (sug.length ? '<div class="row">' + sug.map(s => '<button class="chip" data-a="graphNode" data-key="' + esc(s.key) + '" data-id="' + (s.id || "") + '" data-label="' + esc(s.label) + '">' + esc(s.label) + "</button>").join("") + '</div><p class="xs mut">Sugeridas por ligação com assuntos que você já estudou. É uma sugestão de regra simples, não uma recomendação de IA.</p>' : '<div class="empty">Pesquise um assunto para receber sugestões.</div>') + "</div>"
+    + '<div class="card" style="margin-top:14px"><div class="row sp"><h3>Pesquisas recentes</h3><button class="btn sm ghost" data-a="nav" data-v="historico">Histórico</button></div>' + (hist.length ? hist.map(h => '<div class="row sp" style="padding:6px 0"><span class="sm">' + esc(h.q) + '</span><button class="btn sm" data-a="repeatSearch" data-id="' + h.id + '">Abrir</button></div>').join("") : '<div class="empty">Sem pesquisas ainda.</div>') + "</div>";
+};
+
+Views.resultadosDemo = function () {
+  const r = UI.result;
+  if (r.notFound) {
+    return '<button class="btn sm ghost" data-a="back">← Voltar</button><h1 style="margin-top:10px">Sem resultado de demonstração</h1>' + demoBanner()
+      + '<div class="card"><p>Você pesquisou: <b>' + esc(r.query) + '</b></p><p class="mut">Este protótipo não tem conteúdo preparado para esse termo e não consultou nenhuma fonte externa. Em vez de inventar uma resposta, ele só indica isso. Na versão real, esta busca passaria pelos provedores de pesquisa e de IA.</p><div class="row">' + topicChips() + '</div></div>';
+  }
+  const a = r.answer, T = TOPICS[a.topicId], acad = r.mode === "academica";
+  const pts = a.pontos.map((p, i) => {
+    const [lab, hint] = TIPOS[p.tipo];
+    return '<div class="pt" style="border-color:var(--t-' + (p.tipo === "interpretacao" ? "interp" : p.tipo) + ')"><span class="badge tipo-' + p.tipo + '" title="' + esc(hint) + '">' + lab + '</span><h3>' + esc(p.t) + "</h3><p class=\"sm\" style=\"margin:0\">" + esc(p.d) + "</p>"
+      + '<div style="margin-top:6px">' + (p.src.length ? p.src.map(s => '<span class="src" data-a="showSource" data-id="' + s + '">' + esc((SOURCES[s].autor.split(" ").pop()) + ", " + SOURCES[s].data.slice(0, 4)) + "</span>").join("") : '<span class="xs mut">Sem fonte vinculada: ' + (p.tipo === "opiniao" || p.tipo === "hipotese" ? "não é um fato verificável." : "pendente.") + "</span>")
+      + '</div><div class="row" style="margin-top:8px"><button class="btn sm" data-a="savePoint" data-i="' + i + '">Guardar no caderno</button></div></div>';
+  }).join("");
+  return '<div class="crumbs"><button class="chip" data-a="nav" data-v="pesquisa">Pesquisar</button> › <span>Resultado</span></div>'
+    + '<h1 style="margin-top:8px">' + esc(T.titulo) + '</h1><div class="row"><span class="badge" style="color:var(--tl)">' + esc(T.area) + '</span><span class="badge" style="color:var(--mut)">' + (acad ? "Pesquisa acadêmica" : "Pesquisa geral") + "</span></div>"
+    + demoBanner() + '<div class="card" style="margin-top:14px"><div class="kicker">Entenda em poucas linhas</div><div class="prose">' + nl2p(a.entenda) + '</div><div class="row"><button class="btn sm" data-a="saveSummary">Guardar resumo</button><button class="btn sm pri" data-a="goDeep">Aprofundar</button><button class="btn sm" data-a="goFontes">Ver fontes</button></div></div>'
+    + '<div class="card" style="margin-top:14px"><h2>Contexto</h2><div class="prose">' + nl2p(a.contexto) + "</div></div>"
+    + '<div class="card" style="margin-top:14px"><h2>Pontos principais</h2><p class="xs mut">Cada ponto traz um rótulo: fato, interpretação, opinião, hipótese ou controvérsia. Toque na fonte para ver os detalhes.</p>' + pts + "</div>"
+    + (acad ? '<div class="card" style="margin-top:14px"><h2>Pesquisa acadêmica</h2><p class="sm mut">Nenhum artigo, tese ou DOI foi consultado. Os itens na tela de fontes são espaços ilustrativos.</p><button class="btn sm" data-a="goFontes">Ver espaços acadêmicos</button></div>' : "")
+    + '<div class="card" style="margin-top:14px"><h2>Assuntos relacionados</h2><div class="row">' + a.related.map(x => x.id ? '<button class="chip" data-a="searchTopic" data-id="' + x.id + '">' + esc(TOPICS[x.id].titulo) + '</button>' : '<span class="chip dash" title="Sem conteúdo de demonstração para este assunto">' + esc(x.label) + "</span>").join("") + '</div><p class="xs mut">Chips tracejados não têm conteúdo neste protótipo.</p></div>'
+    + '<details class="card" style="margin-top:14px"><summary>Como esta resposta foi produzida</summary><div class="pipe">' + PIPE_STEPS.map(s => '<div><span class="dot"></span><span>' + s + ": <b>não executado</b> (demonstração)</span></div>").join("") + '</div><p class="xs mut">Provedor de pesquisa: ' + esc(r.meta.searchProvider) + ".<br>Provedor de IA: " + esc(r.meta.aiProvider) + ".<br>Na versão real, cada etapa seria feita por um serviço e exibida aqui.</p></details>";
+};
+
+Views.aprofundar = function () {
+  const T = TOPICS[UI.result.answer.topicId], A = T.aprofundar;
+  const layers = [["detalhada", "Explicação detalhada"], ["historico", "Contexto histórico"], ["exemplos", "Exemplos"], ["interpretacoes", "Interpretações"], ["vantagens", "Vantagens e limites"], ["controversias", "Controvérsias"], ["relacoes", "Relações com outros assuntos"]];
+  const cur = UI.depth, lab = layers.find(l => l[0] === cur)[1];
+  return '<div class="crumbs"><button class="chip" data-a="backResult">' + esc(T.titulo) + '</button> › <span>Aprofundar</span></div><h1 style="margin-top:8px">Aprofundar: ' + esc(T.titulo) + "</h1>" + demoBanner()
+    + '<div class="tabs" role="tablist" style="margin-top:12px">' + layers.map(l => '<button class="chip' + (cur === l[0] ? " on" : "") + '" role="tab" aria-selected="' + (cur === l[0]) + '" data-a="layer" data-l="' + l[0] + '"' + (cur === l[0] ? ' style="background:var(--ac);color:var(--acink);border-color:var(--ac)"' : "") + ">" + l[1] + "</button>").join("") + "</div>"
+    + '<div class="card" style="margin-top:12px"><h2>' + lab + '</h2><div class="prose">' + nl2p(A[cur]) + '</div><div class="row" style="margin-top:12px"><button class="btn sm" data-a="saveLayer">Guardar esta camada</button></div></div>'
+    + '<div class="card" style="margin-top:12px"><div class="row sp"><span class="sm mut">Quer testar o que entendeu?</span><button class="btn sm" data-a="quizTopic" data-id="' + T.id + '">Perguntas na Memória Viva</button></div></div>';
+};
+
+Views.fontes = function () {
+  const a = UI.result.answer, ids = [...new Set(a.pontos.flatMap(p => p.src))], acad = UI.result.mode === "academica";
+  const card = s => '<div class="card"><span class="badge" style="color:var(--tl)">' + esc(s.tipo) + '</span><h3 style="margin:8px 0 2px">' + esc(s.titulo) + '</h3><div class="sm mut">' + esc(s.autor) + " · " + esc(s.data) + '</div><div class="xs" style="margin-top:8px"><b>Verificação:</b> ' + (s.slot ? "espaço ilustrativo, nenhuma fonte real." : "não consultada nesta demonstração. Referência conhecida, mas sem link ou conferência feita aqui.") + "</div></div>";
+  return '<div class="crumbs"><button class="chip" data-a="backResult">' + esc(TOPICS[a.topicId].titulo) + '</button> › <span>Fontes</span></div><h1 style="margin-top:8px">Fontes e referências</h1>' + demoBanner("As referências abaixo são obras clássicas reais citadas apenas como pontos de partida. Nenhuma foi acessada, nenhum link foi verificado.")
+    + '<div class="stack" style="margin-top:14px">' + (ids.length ? ids.map(id => card(SOURCES[id])).join("") : '<div class="empty">Sem fontes vinculadas.</div>') + "</div>"
+    + (acad ? '<h2 style="margin-top:20px">Espaços acadêmicos (ilustrativos)</h2><div class="stack">' + academicSlots(TOPICS[a.topicId]).map(card).join("") + "</div>" : "")
+    + '<div class="card" style="margin-top:14px"><div class="xs mut">Para confiar numa fonte, confira você mesmo: autor, data, edição, e se a afirmação aparece de fato na obra. Este protótipo ainda não faz essa verificação.</div></div>';
+};
+</script>
+<script>
+"use strict";
+Views.memoria = function () {
+  const tab = UI.memTab || "mapa", st = studiedTopics();
+  const tabs = [["mapa", "Mapa de conexões"], ["sugestoes", "O que estudar depois"], ["revisao", "Revisão"], ["perguntas", "Perguntas"]];
+  let body = "";
+  if (tab === "mapa") {
+    body = '<div class="card">' + graphSvg() + '<p class="xs mut">Toque num ponto para abrir o assunto ou pesquisá-lo. As ligações vêm da lista de assuntos relacionados, não de análise de IA.</p></div>';
+  } else if (tab === "sugestoes") {
+    const sug = suggestNext();
+    body = sug.length ? sug.map(s => '<div class="card"><div class="row sp"><div><h3>' + esc(s.label) + '</h3><div class="xs mut">Sugerido por: ' + esc(s.from.join(", ")) + (s.id ? "" : " · sem conteúdo no protótipo") + '</div></div><div class="row">' + (s.id ? '<button class="btn sm pri" data-a="searchTopic" data-id="' + s.id + '">Pesquisar</button>' : "") + '<button class="btn sm" data-a="wish" data-label="' + esc(s.label) + '">' + (S().memory.wishlist.includes(s.label) ? "Na lista ✓" : "Estudar depois") + "</button></div></div></div>").join("") : '<div class="empty card">Pesquise assuntos para ver sugestões.</div>';
+    if (S().memory.wishlist.length) body += '<div class="card"><h3>Minha lista “estudar depois”</h3><div class="row">' + S().memory.wishlist.map(w => '<span class="chip">' + esc(w) + ' <button class="btn sm ghost" style="padding:0 6px" data-a="unwish" data-label="' + esc(w) + '" aria-label="Remover ' + esc(w) + '">✕</button></span>').join("") + "</div></div>";
+  } else if (tab === "revisao") {
+    const rev = reviewList();
+    body = '<p class="xs mut">A revisão usa regras simples: notas que você marcou como “Quero revisar” e assuntos estudados há 7 dias ou mais sem nenhuma nota “Compreendido”.</p>' + (rev.length ? rev.map(r => r.kind === "nota"
+      ? '<div class="card"><h3>' + esc(r.note.titulo) + '</h3><div class="xs mut">' + esc(r.why) + '</div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="editNote" data-id="' + r.note.id + '">Abrir nota</button><button class="btn sm" data-a="markOk" data-id="' + r.note.id + '">Marcar como compreendido</button></div></div>'
+      : '<div class="card"><h3>' + esc(r.topic.titulo) + '</h3><div class="xs mut">' + esc(r.why) + '</div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="searchTopic" data-id="' + r.topic.id + '">Reler</button><button class="btn sm" data-a="quizTopic" data-id="' + r.topic.id + '">Testar</button></div></div>').join("") : '<div class="empty card">Nada para revisar agora.</div>');
+  } else {
+    const q = UI.quiz;
+    if (!q) {
+      body = '<div class="card"><p class="sm">Escolha um assunto estudado. Você responde com suas palavras e compara com os pontos de referência. <b>Nenhuma IA corrige a resposta:</b> quem avalia é você.</p><div class="row">' + (st.length ? st.map(x => QUIZ[x.id] ? '<button class="chip" data-a="quizTopic" data-id="' + x.id + '">' + esc(x.t.titulo) + "</button>" : "").join("") : "") + "</div>" + (st.length ? "" : '<div class="empty">Estude um assunto primeiro.</div>') + "</div>";
+    } else {
+      const list = QUIZ[q.id], item = list[q.i], T = TOPICS[q.id];
+      body = '<div class="card"><div class="xs mut">' + esc(T.titulo) + " · pergunta " + (q.i + 1) + " de " + list.length + '</div><h3 style="margin:8px 0">' + esc(item.q) + '</h3><textarea id="qa" rows="4" placeholder="Escreva com suas palavras…" aria-label="Sua resposta">' + esc(q.ans || "") + "</textarea>"
+        + (q.shown ? '<div class="note fonte" style="margin-top:10px"><span class="tag" style="color:var(--tl)">Pontos de referência</span><ul style="margin:6px 0 0 18px;padding:0">' + item.pontos.map(p => "<li>" + esc(p) + "</li>").join("") + '</ul></div><div class="row" style="margin-top:10px"><button class="btn sm pri" data-a="qNext" data-r="ok">Acertei os pontos</button><button class="btn sm" data-a="qNext" data-r="rev">Preciso rever</button></div>'
+          : '<div class="row" style="margin-top:10px"><button class="btn sm pri" data-a="qShow">Ver pontos de referência</button><button class="btn sm ghost" data-a="qExit">Sair</button></div>') + "</div>";
+    }
+  }
+  const stats = S().memory.quiz, done = Object.values(stats).reduce((a, x) => a + x.ok, 0), tot = Object.values(stats).reduce((a, x) => a + x.ok + x.rev, 0);
+  return '<h1>Memória Viva</h1><p class="mut">Conexões, revisão e perguntas sobre o que você estudou.</p>' + demoBanner("O mapa e as sugestões usam regras simples sobre os assuntos de exemplo. Não há IA analisando você.")
+    + '<div class="tabs" role="tablist" style="margin:12px 0">' + tabs.map(t => '<button class="chip" role="tab" aria-selected="' + (tab === t[0]) + '" data-a="memTab" data-t="' + t[0] + '"' + (tab === t[0] ? ' style="background:var(--ac);color:var(--acink);border-color:var(--ac)"' : "") + ">" + t[1] + "</button>").join("") + "</div>" + body
+    + (tot ? '<p class="xs mut" style="margin-top:12px">Autoavaliação registrada: ' + done + " de " + tot + " respostas marcadas como acertadas.</p>" : "");
+};
+
+Views.historico = function () {
+  const h = S().history.slice().sort((a, b) => b.ts - a.ts), f = (UI.hfilter || "").toLowerCase();
+  const list = h.filter(x => !f || x.q.toLowerCase().includes(f));
+  return '<h1>Histórico</h1><p class="mut">Suas pesquisas, só neste navegador.</p><div class="row" style="margin:12px 0"><input type="search" id="hf" placeholder="Filtrar histórico" value="' + esc(UI.hfilter || "") + '" aria-label="Filtrar histórico" style="flex:1"><button class="btn sm dg" data-a="clearHist">Limpar histórico</button></div>'
+    + (list.length ? list.map(x => '<div class="card"><div class="row sp"><div><h3>' + esc(x.q) + '</h3><div class="xs mut">' + fmtDate(x.ts) + " · " + (x.mode === "real" ? "Wikipédia e Crossref" : x.mode === "academica" ? "demo acadêmica" : "demo geral") + (x.matched ? "" : " · sem resultado") + (x.demo ? " · exemplo" : "") + '</div></div><div class="row"><button class="btn sm" data-a="repeatSearch" data-id="' + x.id + '">Abrir de novo</button><button class="btn sm dg" data-a="delHist" data-id="' + x.id + '">Remover</button></div></div></div>').join("") : '<div class="empty card">' + (h.length ? "Nenhum resultado para o filtro." : "Seu histórico está vazio.") + "</div>");
+};
+
+Views.cadernos = function () {
+  const nbs = S().notebooks;
+  return '<div class="row sp"><div><h1>Meu Caderno</h1><p class="mut" style="margin:0">Seus cadernos são privados e ficam só neste navegador.</p></div><button class="btn pri" data-a="newNb">+ Novo caderno</button></div>'
+    + '<div class="grid2" style="margin-top:14px">' + (nbs.length ? nbs.map(n => '<div class="card"><div class="row sp"><h3>' + esc(n.nome) + (n.demo ? ' <span class="badge" style="font-size:.6rem;color:var(--mut)">exemplo</span>' : "") + '</h3><span class="xs mut">🔒 privado</span></div><p class="sm mut">' + esc(n.desc || "Sem descrição.") + '</p><div class="xs mut">' + notesOf(n.id).length + ' nota(s)</div><div class="row" style="margin-top:12px"><button class="btn sm pri" data-a="openNb" data-id="' + n.id + '">Abrir</button><button class="btn sm" data-a="editNb" data-id="' + n.id + '">Renomear</button><button class="btn sm dg" data-a="delNb" data-id="' + n.id + '">Excluir</button></div></div>').join("") : '<div class="empty card">Nenhum caderno. Crie o primeiro.</div>') + "</div>";
+};
+
+Views.caderno = function () {
+  const nb = getNb(UI.params.nb), cat = UI.params.cat || "", q = (UI.params.q || "").toLowerCase(), est = UI.params.est || "";
+  let ns = notesOf(nb.id).filter(n => (!cat || n.cat === cat) && (!est || n.estado === est) && (!q || (n.titulo + " " + n.texto + " " + (n.fonte ? n.fonte.texto : "")).toLowerCase().includes(q))).sort((a, b) => b.updated - a.updated);
+  return '<div class="crumbs"><button class="chip" data-a="nav" data-v="cadernos">Cadernos</button> › <span>' + esc(nb.nome) + '</span></div><div class="row sp" style="margin-top:8px"><h1>' + esc(nb.nome) + '</h1><button class="btn pri" data-a="newNote">+ Nova nota</button></div><p class="mut">' + esc(nb.desc || "") + "</p>"
+    + '<div class="card"><div class="row"><input type="search" id="nq" placeholder="Buscar neste caderno" value="' + esc(UI.params.q || "") + '" aria-label="Buscar neste caderno" style="flex:1;min-width:160px"><select id="ne" aria-label="Filtrar por estado" style="width:auto"><option value="">Todos os estados</option>' + Object.entries(ESTADOS).map(([k, v]) => '<option value="' + k + '"' + (est === k ? " selected" : "") + ">" + v + "</option>").join("") + "</select></div>"
+    + '<div class="tabs" style="margin-top:10px"><button class="chip" data-a="catSel" data-c=""' + (!cat ? ' style="background:var(--ac);color:var(--acink);border-color:var(--ac)"' : "") + ">Todas</button>" + nb.cats.map(c => '<button class="chip" data-a="catSel" data-c="' + esc(c) + '"' + (cat === c ? ' style="background:var(--ac);color:var(--acink);border-color:var(--ac)"' : "") + ">" + esc(c) + "</button>").join("") + '<button class="chip dash" data-a="newCat">+ categoria</button></div></div>'
+    + '<div class="stack" style="margin-top:14px">' + (ns.length ? ns.map(n => noteCard(n)).join("") : '<div class="empty card">' + (notesOf(nb.id).length ? "Nenhuma nota para esses filtros." : "Este caderno ainda não tem notas. Pesquise um assunto e guarde um ponto aqui, ou crie uma nota.") + "</div>") + "</div>";
+};
+
+Views.editar = function () {
+  const n = curNote(), isNew = !!n.isNew;
+  const nb = getNb(n.nb);
+  return '<div class="crumbs"><button class="chip" data-a="nav" data-v="cadernos">Cadernos</button> › <button class="chip" data-a="openNb" data-id="' + nb.id + '">' + esc(nb.nome) + "</button> › <span>" + (isNew ? "Nova nota" : "Editar") + '</span></div><h1 style="margin-top:8px">' + (isNew ? "Nova nota" : "Editar nota") + "</h1>"
+    + '<form data-form="note" class="card stack"><div><label class="l" for="f-t">Título</label><input type="text" id="f-t" value="' + esc(n.titulo) + '" required></div>'
+    + '<div class="grid2"><div><label class="l" for="f-nb">Caderno</label><select id="f-nb">' + S().notebooks.map(b => '<option value="' + b.id + '"' + (b.id === n.nb ? " selected" : "") + ">" + esc(b.nome) + "</option>").join("") + '</select></div><div><label class="l" for="f-cat">Categoria</label><select id="f-cat"><option value="">Sem categoria</option>' + nb.cats.map(c => '<option' + (c === n.cat ? " selected" : "") + ">" + esc(c) + "</option>").join("") + "</select></div></div>"
+    + '<div><label class="l" for="f-es">Estado de aprendizagem</label><select id="f-es">' + Object.entries(ESTADOS).map(([k, v]) => '<option value="' + k + '"' + (n.estado === k ? " selected" : "") + ">" + v + " (" + ESTADO_HINT[k] + ")</option>").join("") + "</select></div>"
+    + (n.fonte ? '<div class="note fonte"><span class="tag" style="color:var(--tl)">Da fonte (separado das suas observações)</span>' + fonteLine(n) + '<textarea id="f-fonte" rows="5" style="margin-top:6px">' + esc(n.fonte.texto) + '</textarea><div class="row" style="margin-top:6px"><button type="button" class="btn sm" data-a="restoreFonte">Restaurar texto original</button><span class="xs mut">' + (n.fonte.refs.length ? "Fontes: " + esc(n.fonte.refs.map(r => SOURCES[r].autor + " (" + SOURCES[r].data.slice(0, 4) + ")").join("; ")) : "Sem fonte vinculada") + "</span></div></div>" : "")
+    + '<div class="note mine"><span class="tag" style="color:var(--ac)">Minhas observações</span><textarea id="f-obs" rows="5" style="margin-top:6px" placeholder="Escreva o que você pensa, dúvidas, exemplos seus…">' + esc(n.texto) + "</textarea></div>"
+    + '<div class="row sticky"><button class="btn pri" type="submit">Salvar</button><button class="btn" type="button" data-a="cancelNote">Cancelar</button></div></form>'
+    + (!isNew ? '<div class="card" style="margin-top:14px"><h3>Comentários</h3>' + (n.comentarios.length ? n.comentarios.map((c, i) => '<div class="note" style="margin:8px 0"><div class="xs mut">' + fmtDate(c.ts) + '</div><div class="sm">' + esc(c.txt) + '</div><button class="btn sm ghost" data-a="delCom" data-i="' + i + '">Remover</button></div>').join("") : '<p class="xs mut">Sem comentários.</p>') + '<form data-form="com" class="row" style="margin-top:8px"><input type="text" id="f-com" placeholder="Adicionar comentário" aria-label="Novo comentário" style="flex:1"><button class="btn sm" type="submit">Adicionar</button></form></div>' : "");
+};
+
+Views.materiais = function () {
+  const sel = UI.sel, m = UI.material, ns = S().notes;
+  return '<h1>Materiais de estudo</h1><p class="mut">Gere resumo, cartões e perguntas a partir das suas notas.</p>' + demoBanner("A geração aqui usa regras simples sobre o texto das notas selecionadas: nenhuma IA é usada. Os materiais podem ficar rígidos e devem ser revisados por você.")
+    + '<div class="card" style="margin-top:14px"><h3>1. Escolha as notas</h3>' + (ns.length ? ns.map(n => '<label class="row" style="padding:6px 0;cursor:pointer"><input type="checkbox" data-c="sel" data-id="' + n.id + '"' + (sel[n.id] ? " checked" : "") + ' style="width:auto"><span class="sm">' + esc(n.titulo) + ' <span class="xs mut">· ' + esc(getNb(n.nb) ? getNb(n.nb).nome : "") + "</span></span></label>").join("") : '<div class="empty">Você ainda não tem notas.</div>')
+    + '<h3 style="margin-top:12px">2. Gere</h3><div class="row"><button class="btn pri" data-a="gen" data-k="resumo">Resumo</button><button class="btn pri" data-a="gen" data-k="cartoes">Cartões de revisão</button><button class="btn pri" data-a="gen" data-k="perguntas">Perguntas</button></div></div>'
+    + (m ? '<div class="card" style="margin-top:14px"><div class="row sp"><h3>' + esc(m.titulo) + '</h3><span class="badge" style="color:var(--tl)">gerado por regras</span></div>' + (m.kind === "cartoes" ? cardsView(m) : '<div class="prose">' + m.items.map(i => "<p>" + esc(i) + "</p>").join("") + "</div>")
+      + '<div class="row" style="margin-top:12px"><button class="btn sm pri" data-a="saveMaterial">Guardar no caderno</button><button class="btn sm" data-a="clearMaterial">Descartar</button></div></div>' : "");
+};
+function cardsView(m) {
+  const c = m.cards[UI.cardIdx % m.cards.length];
+  return '<div class="xs mut">Cartão ' + (UI.cardIdx % m.cards.length + 1) + " de " + m.cards.length + '</div><div class="flip"><div class="flipin" data-a="flipCard" role="button" tabindex="0" aria-label="Virar cartão">' + esc(UI.cardFlip ? c.b : c.f) + '</div></div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="cardMove" data-d="-1">← Anterior</button><button class="btn sm" data-a="flipCard">Virar</button><button class="btn sm" data-a="cardMove" data-d="1">Próximo →</button></div>';
+}
+
+Views.configuracoes = function () {
+  const s = S().settings;
+  const src = s.sources || { wikipedia: true, crossref: true };
+  const provs = [["Wikipédia (pt) — referência geral", src.wikipedia ? "ativa: consulta real pelo navegador" : "desativada por você", src.wikipedia], ["Crossref — metadados de publicações", src.crossref ? "ativa: consulta real pelo navegador" : "desativada por você", src.crossref], ["IA de síntese e verificação", "não integrada (etapa futura)", false]];
+  return '<h1>Configurações</h1>'
+    + '<div class="card" style="margin-top:12px"><h3>Aparência</h3><div class="row"><div class="seg" role="group" aria-label="Tema">' + [["dark", "Escuro"], ["light", "Claro"], ["auto", "Automático"]].map(t => '<button class="' + (s.theme === t[0] ? "on" : "") + '" data-a="theme" data-t="' + t[0] + '">' + t[1] + "</button>").join("") + '</div></div><label class="l" for="fs" style="margin-top:12px">Tamanho do texto</label><input type="range" id="fs" min="0.9" max="1.3" step="0.1" value="' + s.fontScale + '" data-c="fs" aria-label="Tamanho do texto"></div>'
+    + '<div class="card" style="margin-top:12px"><h3>Seus dados</h3><p class="sm mut">Tudo fica no armazenamento deste navegador' + (Store.ok ? "" : " (indisponível agora: os dados desta sessão serão perdidos ao fechar)") + '. Não existe conta nem sincronização na nuvem. Limpar os dados do navegador apaga tudo; por isso exporte uma cópia.</p><div class="row"><button class="btn" data-a="exportData">Exportar cópia</button><button class="btn" data-a="importData">Importar cópia</button><button class="btn dg" data-a="resetData">Restaurar dados de exemplo</button></div></div>'
+    + '<div class="card" style="margin-top:12px"><h3>Integrações (estado atual)</h3><div class="pipe">' + provs.map(p => '<div><span class="dot' + (p[2] ? " on" : "") + '"></span><span><b>' + p[0] + ":</b> " + esc(p[1]) + "</span></div>").join("") + '</div><div class="row" style="margin-top:10px"><label class="row"><input type="checkbox" data-c="src" data-s="wikipedia"' + (src.wikipedia ? " checked" : "") + ' style="width:auto"> Wikipédia</label><label class="row"><input type="checkbox" data-c="src" data-s="crossref"' + (src.crossref ? " checked" : "") + ' style="width:auto"> Crossref</label></div><p class="xs mut">As APIs são gratuitas e não usam chave. Uma futura IA exigirá um backend próprio, e chaves nunca ficarão no navegador.</p></div>'
+    + '<div class="card" style="margin-top:12px"><h3>Privacidade</h3><p class="sm mut">Cadernos são privados por padrão. Ao pesquisar, apenas o termo digitado é enviado do seu navegador à Wikipédia e ao Crossref. Nada mais é enviado e não há servidor próprio. Nada é alterado por IA sem a sua ação: o que veio da fonte e o que é seu ficam em campos separados.</p></div>';
+};
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   PESQUISA REAL (etapa 2) — camada de pesquisa separada da apresentação
+   Fontes: Wikipédia (pt) e Crossref. Sem IA nesta etapa: o app consulta,
+   organiza e mostra as referências, sem sintetizar nem verificar.
+   ===================================================================== */
+const WIKI_API = "https://pt.wikipedia.org/w/api.php";
+const CROSSREF_API = "https://api.crossref.org/works";
+const KIND = {
+  referencia: { label: "Referência geral", cls: "k-ref" },
+  cientifica: { label: "Publicação científica", cls: "k-sci" }
+};
+const stripTags = h => String(h || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+const safeUrl = (u, host) => { try { const x = new URL(u); return x.protocol === "https:" && (!host || x.hostname === host || x.hostname.endsWith("." + host)) ? x.href : ""; } catch (e) { return ""; } };
+function cutSentence(t, max) {
+  t = (t || "").trim(); if (t.length <= max) return { text: t, cut: false };
+  const part = t.slice(0, max), i = Math.max(part.lastIndexOf(". "), part.lastIndexOf("? "), part.lastIndexOf("! "));
+  return { text: (i > max * 0.5 ? part.slice(0, i + 1) : part.replace(/\s+\S*$/, "") + "…"), cut: true };
+}
+function fetchJson(url, ms) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 12000);
+  return fetch(url, { signal: c.signal, headers: { Accept: "application/json" } })
+    .then(r => { if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; throw e; } return r.json(); })
+    .finally(() => clearTimeout(t));
+}
+function explainError(e) {
+  if (e && e.name === "AbortError") return "a fonte demorou demais para responder";
+  if (e && e.status === 429) return "limite de uso da API atingido; tente de novo em alguns instantes";
+  if (e && e.status) return "a fonte respondeu com erro (" + e.status + ")";
+  return "não foi possível conectar (sem internet, ou o ambiente onde o app está aberto bloqueia consultas externas)";
+}
+
+class WikipediaProvider extends SearchProvider {
+  constructor() { super(); this.id = "wikipedia"; this.label = "Wikipédia (pt)"; this.kind = "referencia"; this.real = true; }
+  async search(q) {
+    const p = new URLSearchParams({ action: "query", format: "json", origin: "*", generator: "search", gsrsearch: q, gsrlimit: "8", gsrnamespace: "0", prop: "extracts|info", exintro: "1", explaintext: "1", exlimit: "max", exchars: "1200", inprop: "url", redirects: "1" });
+    const data = await fetchJson(WIKI_API + "?" + p);
+    const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+    pages.sort((a, b) => (a.index || 0) - (b.index || 0));
+    const now = Date.now();
+    return pages.map(pg => {
+      const s = cutSentence(pg.extract || "", 700);
+      return { id: "wp-" + pg.pageid, provider: "wikipedia", providerLabel: "Wikipédia (pt)", kind: "referencia", title: pg.title || "(sem título)", summary: s.text || "A página não tem resumo introdutório disponível.", truncated: s.cut,
+        url: safeUrl(pg.fullurl, "wikipedia.org") || ("https://pt.wikipedia.org/wiki/" + encodeURIComponent((pg.title || "").replace(/ /g, "_"))), license: "CC BY-SA 4.0", retrievedAt: now };
+    });
+  }
+}
+class CrossrefProvider extends SearchProvider {
+  constructor() { super(); this.id = "crossref"; this.label = "Crossref"; this.kind = "cientifica"; this.real = true; }
+  async search(q) {
+    const p = new URLSearchParams({ query: q, rows: "6" });
+    const data = await fetchJson(CROSSREF_API + "?" + p);
+    const items = data && data.message && Array.isArray(data.message.items) ? data.message.items : [];
+    const now = Date.now();
+    return items.map(it => {
+      const title = stripTags((it.title || [])[0]) || "(sem título informado)";
+      const names = (it.author || []).map(a => [a.given, a.family].filter(Boolean).join(" ") || a.name || "").filter(Boolean);
+      const authors = names.length > 6 ? names.slice(0, 6).join(", ") + " et al." : names.join(", ");
+      const dp = (it.issued && it["issued"]["date-parts"] && it.issued["date-parts"][0]) || [];
+      const year = dp[0] || null, doi = it.DOI || "";
+      const url = safeUrl(it.URL) || (doi ? "https://doi.org/" + encodeURI(doi) : "");
+      const lic = (it.license || []).map(l => l.URL).find(u => /creativecommons\.org/i.test(u || ""));
+      const abs = stripTags(it.abstract);
+      return { id: "cr-" + (doi || uid()), provider: "crossref", providerLabel: "Crossref", kind: "cientifica", title, authors, year, journal: stripTags((it["container-title"] || [])[0]), doi, url,
+        openLicense: lic ? safeUrl(lic) : "", summary: abs ? cutSentence(abs, 700).text : "", summaryNote: abs ? "Resumo informado pelo editor à Crossref." : "", type: it.type || "", retrievedAt: now };
+    });
+  }
+}
+const RealProviders = { wikipedia: new WikipediaProvider(), crossref: new CrossrefProvider() };
+
+const RealPipeline = {
+  cache: new Map(),
+  async run(q, force) {
+    const sc = S().settings.sources || { wikipedia: true, crossref: true };
+    const ids = Object.keys(RealProviders).filter(k => sc[k]);
+    const key = ids.join(",") + "|" + norm(q);
+    if (!force && this.cache.has(key)) return this.cache.get(key);
+    const settled = await Promise.allSettled(ids.map(id => RealProviders[id].search(q)));
+    const sources = settled.map((r, i) => {
+      const pv = RealProviders[ids[i]];
+      if (r.status === "fulfilled") return { id: pv.id, label: pv.label, kind: pv.kind, status: r.value.length ? "ok" : "vazio", items: r.value };
+      return { id: pv.id, label: pv.label, kind: pv.kind, status: "erro", msg: explainError(r.reason), items: [] };
+    });
+    const items = sources.flatMap(s => s.items);
+    const wiki = sources.find(s => s.id === "wikipedia");
+    const related = wiki ? wiki.items.slice(4).map(x => x.title) : [];
+    const out = { real: true, query: q, executedAt: Date.now(), sources, items, related };
+    if (items.length) this.cache.set(key, out);     // só guarda resultados bem-sucedidos
+    return out;
+  }
+};
+let searchToken = 0;
+async function runSearch(q, force) {
+  q = (q || "").trim(); if (!q) { toast("Digite um assunto para pesquisar."); return; }
+  UI.lastQuery = q; const tk = ++searchToken;
+  UI.result = { real: true, loading: true, query: q }; go("resultados", {});
+  const r = await RealPipeline.run(q, force);
+  if (tk !== searchToken) return;
+  S().history.push({ id: uid(), q, topicId: null, mode: "real", ts: Date.now(), matched: r.items.length > 0, sources: r.sources.map(s => s.id + ":" + s.status) }); persist();
+  UI.result = r; if (UI.view === "resultados") render(false);
+}
+function itemToSave(it) {
+  const header = it.kind === "cientifica" ? [it.authors, it.year, it.journal].filter(Boolean).join(" · ") : "";
+  const texto = it.kind === "cientifica" ? (header + (it.doi ? "\nDOI: " + it.doi : "") + (it.summary ? "\n\n" + it.summary : "\n\n(Somente metadados bibliográficos. O texto do artigo não foi acessado.)")) : it.summary;
+  return { titulo: it.title, texto, refs: [], topicId: null, real: { provider: it.provider, providerLabel: it.providerLabel, kindLabel: KIND[it.kind].label, url: it.url, license: it.license || it.openLicense || "", doi: it.doi || "", retrievedAt: it.retrievedAt } };
+}
+function fonteLine(n) {
+  const r = n.fonte && n.fonte.real; if (!r) return "";
+  const d = new Date(r.retrievedAt).toLocaleDateString("pt-BR");
+  return '<div class="xs mut" style="margin-top:8px"><b>' + esc(r.kindLabel) + "</b> · " + esc(r.providerLabel) + " · consultado em " + d + (r.license ? " · licença " + (/^https?:/.test(r.license) ? "Creative Commons" : esc(r.license)) : "") + (r.url ? '<br><a class="lnk" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.url) + "</a>" : "") + "</div>";
+}
+/* modal de salvar com categoria e classificação feita pelo usuário */
+function openSaveModal(item) {
+  UI.pending = item; const first = S().notebooks[0];
+  modal("Guardar no caderno", '<p class="sm mut">O texto da fonte fica separado das suas observações. Você poderá editar tudo depois.</p>'
+    + '<label class="l" for="sv-nb">Caderno</label><select id="sv-nb">' + S().notebooks.map(b => '<option value="' + b.id + '">' + esc(b.nome) + "</option>").join("") + '<option value="__new">+ Criar novo caderno</option></select>'
+    + '<div id="sv-new" class="hide" style="margin-top:8px"><label class="l" for="sv-nn">Nome do novo caderno</label><input type="text" id="sv-nn"></div>'
+    + '<label class="l" for="sv-cat" style="margin-top:10px">Categoria</label><select id="sv-cat"><option value="">Sem categoria</option>' + (first ? first.cats.map(c => "<option>" + esc(c) + "</option>").join("") : "") + "</select>"
+    + '<label class="l" for="sv-cl" style="margin-top:10px">Classificação (opcional, quem decide é você)</label><select id="sv-cl"><option value="">Sem classificação</option>' + Object.entries(TIPOS).map(([k, v]) => '<option value="' + k + '"' + (item.classe === k ? " selected" : "") + ">" + v[0] + "</option>").join("") + "</select>"
+    + (item.real ? '<p class="xs mut" style="margin-top:8px">Serão guardados: título, o texto mostrado, a fonte (' + esc(item.real.providerLabel) + "), o link, a data da consulta e o tipo de material (" + esc(item.real.kindLabel) + ").</p>" : "")
+    + '<div class="row" style="margin-top:16px"><button class="btn pri" data-a="confirmSave">Guardar</button><button class="btn" data-a="closeModal">Cancelar</button></div>');
+}
+
+/* ---------- apresentação ---------- */
+function brandHeader() {
+  return '<div class="hd"><span></span><div class="brand">' + LOGO.replace('aria-hidden="true"', 'class="lg" aria-hidden="true"') + '<h1>Entenda<br>o Mundo</h1><div class="slogan">Pesquise. Descubra. Registre. Aprenda.</div></div><button class="gear" data-a="nav" data-v="configuracoes" aria-label="Configurações">' + IC.gear + "</button></div>";
+}
+const ICON_SEARCH = '<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="19" fill="#1f86b5" stroke="#0f5560" stroke-width="4"/><path d="M15 20c5-4 11-4 14 0 2 3-1 6-4 7-3 1-5 4-3 7-5-2-9-8-7-14zM33 30c4-2 8 0 9 4 1 4-2 8-6 9-3 0-4-3-3-5 1-2-2-4 0-8z" fill="#8cc79a"/><path d="M41 41l16 16" stroke="#0f5560" stroke-width="7" stroke-linecap="round"/></svg>';
+const ICON_BRAIN = '<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M31 10c-5-4-13-1-14 5-6 1-9 8-6 13-3 4-1 11 5 12 1 6 8 9 13 5z" fill="#ef8f7e" stroke="#c9604f" stroke-width="2"/><path d="M33 10c5-4 13-1 14 5 6 1 9 8 6 13 3 4 1 11-5 12-1 6-8 9-13 5z" fill="#f3a090" stroke="#c9604f" stroke-width="2"/><path d="M32 12v40" stroke="#c9604f" stroke-width="2"/><path d="M20 24c4 0 6 2 7 5M44 24c-4 0-6 2-7 5M21 38c4-1 6 1 7 4M43 38c-4-1-6 1-7 4" fill="none" stroke="#c9604f" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_BOOK = '<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18q13-5 26 2 13-7 26-2v32q-13-5-26 2-13-7-26-2z" fill="#fff6e0" stroke="#1f5e7a" stroke-width="3" stroke-linejoin="round"/><path d="M32 20v32M12 26q8-2 14 1M12 33q8-2 14 1M38 27q6-3 14-1M38 34q6-3 14-1" stroke="#c9b58a" stroke-width="2" fill="none"/><path d="M44 8l9 9-20 22-8 2 2-8z" fill="#f2b33d" stroke="#8a5a12" stroke-width="2" stroke-linejoin="round"/></svg>';
+const CHEV = '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const EST_PCT = { guardado: 25, estudando: 50, revisar: 75, compreendido: 100 };
+
+Views.inicio = function () {
+  const n = S().notes.slice().sort((a, b) => b.updated - a.updated)[0];
+  let feat;
+  if (n) {
+    const nb = getNb(n.nb), r = n.fonte && n.fonte.real;
+    const fonte = r ? r.providerLabel : (n.fonte && n.fonte.refs.length ? SOURCES[n.fonte.refs[0]].autor : "anotação pessoal");
+    const pct = EST_PCT[n.estado] || 25;
+    feat = '<div class="fbody" data-a="openNoteHome" data-id="' + n.id + '" role="button" tabindex="0"><div class="thumb">' + IC.nb + '</div><div class="tx"><span class="cat">' + esc(n.cat || (nb ? nb.nome : "Sem categoria")) + "</span><h3>" + esc(n.titulo) + '</h3><div class="sm">🔗 Fonte: ' + esc(fonte) + '</div></div></div>'
+      + '<div class="row sp" style="margin-top:10px"><span class="sm"><b>Estado:</b> ' + ESTADOS[n.estado] + '</span><b>' + pct + '% do caminho</b></div><div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>';
+  } else {
+    feat = '<div class="empty">Você ainda não tem anotações.<br>Que tal criar seu primeiro caderno?<div style="margin-top:12px"><button class="btn pri" data-a="newNb">Criar meu primeiro caderno</button></div></div>';
+  }
+  return '<div class="home">' + brandHeader() + '<div style="margin-top:18px">' + searchBox(UI.lastQuery || "") + "</div>"
+    + '<div class="mods"><div class="mcard" data-a="nav" data-v="pesquisa" role="button" tabindex="0">' + ICON_SEARCH + "<h3>Entenda o Mundo</h3><p>Pesquise e descubra</p>" + CHEV + '</div>'
+    + '<div class="mcard" data-a="nav" data-v="memoria" role="button" tabindex="0">' + ICON_BRAIN + "<h3>Memória Viva</h3><p>Aprenda e recorde</p>" + CHEV + '</div>'
+    + '<div class="mcard" data-a="nav" data-v="cadernos" role="button" tabindex="0">' + ICON_BOOK + "<h3>Meu Caderno</h3><p>Organize suas descobertas</p>" + CHEV + "</div></div>"
+    + '<section class="feat"><div class="row sp"><h2>Seu Caderno em Destaque</h2><button class="link" data-a="nav" data-v="cadernos">Ver todos →</button></div>' + feat + "</section>"
+    + '<button class="cont" data-a="goCont"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg><span style="flex:1"><b>Continue aprendendo!</b>Você está construindo um conhecimento cada vez maior.</span>' + CHEV + "</button></div>";
+};
+
+Views.pesquisa = function () {
+  const sc = S().settings.sources || { wikipedia: true, crossref: true };
+  return '<div class="home"><h1>Descobertas</h1><p class="mut">Pesquise um assunto na Wikipédia e em publicações científicas (Crossref).</p><div style="margin-top:12px">' + searchBox(UI.lastQuery || "") + "</div>"
+    + '<p class="xs mut" style="margin-top:8px">Fontes ativas: ' + [sc.wikipedia ? "Wikipédia" : "", sc.crossref ? "Crossref" : ""].filter(Boolean).join(" e ") + '. Toque no ícone à direita da busca para mudar.</p>'
+    + '<details class="card" style="margin-top:14px"><summary>Como a pesquisa funciona</summary><p class="sm mut">O app envia o termo digitado à Wikipédia e ao Crossref, organiza o que voltou e mostra a fonte de cada item. Nenhuma IA resume ou verifica o conteúdo nesta etapa. A Wikipédia é uma fonte introdutória. A Crossref fornece apenas metadados bibliográficos, e não o texto dos artigos.</p></details>'
+    + '<div class="card" style="margin-top:14px"><h3>Exemplos de demonstração</h3><p class="sm mut">Conteúdos pré-preparados do protótipo anterior, mantidos para comparação. <b>Não são resultados de pesquisa real.</b></p><div class="row">' + topicChips() + "</div></div></div>";
+};
+
+function realCard(it, first) {
+  const k = KIND[it.kind], sci = it.kind === "cientifica";
+  const meta = sci ? [it.authors, it.year, it.journal].filter(Boolean).join(" · ") : "";
+  return '<div class="card"><div class="rsrc"><span class="pill ' + k.cls + '">' + k.label + '</span><span class="pill" style="color:var(--mut)">' + esc(it.providerLabel) + "</span>" + (first ? '<span class="pill k-ok">Explicação inicial</span>' : "") + "</div>"
+    + '<h3 style="margin:10px 0 4px">' + esc(it.title) + "</h3>" + (meta ? '<div class="sm mut">' + esc(meta) + "</div>" : "")
+    + (it.summary ? '<p class="sumry sm" style="margin-top:8px">' + esc(it.summary) + "</p>" : (sci ? '<p class="xs mut" style="margin-top:8px">Somente metadados bibliográficos. O app não acessou nem leu o texto do artigo.</p>' : ""))
+    + (it.summaryNote ? '<div class="xs mut">' + esc(it.summaryNote) + "</div>" : "")
+    + (sci && it.doi ? '<div class="xs" style="margin-top:6px"><b>DOI:</b> ' + esc(it.doi) + "</div>" : "")
+    + (it.url ? '<div class="lnk" style="margin-top:4px"><span class="mut">Fonte: </span><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.url) + "</a></div>" : "")
+    + (sci && it.openLicense ? '<div class="xs" style="margin-top:4px">Licença Creative Commons informada pelo editor: <a href="' + esc(it.openLicense) + '" target="_blank" rel="noopener noreferrer">ver licença</a>. Isso não garante acesso gratuito ao texto completo.</div>' : (sci ? '<div class="xs mut" style="margin-top:4px">O acesso ao texto pode exigir assinatura ou pagamento.</div>' : ""))
+    + (!sci ? '<div class="xs mut" style="margin-top:4px">Texto da Wikipédia sob licença CC BY-SA 4.0. Veja autores e histórico na página original.</div>' : "")
+    + '<div class="row" style="margin-top:12px">' + (it.url ? '<a class="btn sm" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Abrir fonte original</a>' : "") + '<button class="btn sm pri" data-a="saveReal" data-id="' + esc(it.id) + '">Guardar no caderno</button></div></div>';
+}
+Views.resultados = function () {
+  const r = UI.result;
+  if (!r.real) return Views.resultadosDemo();
+  const head = '<div class="crumbs"><button class="chip" data-a="nav" data-v="pesquisa">Descobertas</button> › <span>Resultados</span></div>';
+  if (r.loading) return head + '<div class="home" style="margin-top:10px">' + searchBox(r.query) + '<div class="card empty" style="margin-top:14px" role="status" aria-live="polite">Consultando as fontes para “' + esc(r.query) + "”…</div></div>";
+  const stat = r.sources.map(s => '<span class="pill ' + (s.status === "ok" ? "k-ok" : s.status === "erro" ? "k-err" : "") + '" style="' + (s.status === "vazio" ? "color:var(--mut)" : "") + '">' + esc(s.label) + ": " + (s.status === "ok" ? s.items.length + " resultado(s)" : s.status === "vazio" ? "sem resultados" : "indisponível") + "</span>").join(" ");
+  const errs = r.sources.filter(s => s.status === "erro");
+  const all = r.items.length === 0;
+  const wiki = r.sources.find(s => s.id === "wikipedia"), cr = r.sources.find(s => s.id === "crossref");
+  let body = "";
+  if (errs.length) body += '<div class="demo" style="border-color:var(--dg)"><span aria-hidden="true">⚠</span><div>' + errs.map(s => "<b>" + esc(s.label) + ":</b> " + esc(s.msg) + ".").join("<br>") + (all ? "" : "<br>Mostrando o que as outras fontes devolveram.") + "</div></div>";
+  if (all) {
+    const failedAll = errs.length === r.sources.length;
+    body += '<div class="card empty" style="margin-top:12px"><b>' + (failedAll ? "Nenhuma fonte pôde ser consultada." : "Nenhuma fonte retornou resultados para “" + esc(r.query) + "”.") + "</b><p class=\"sm\">" + (failedAll ? "Nada foi inventado no lugar. Você pode tentar de novo ou abrir a busca direto nos sites das fontes." : "Tente outras palavras, termos mais gerais ou outro idioma.") + '</p><div class="row" style="justify-content:center"><button class="btn sm pri" data-a="retry">Tentar de novo</button><a class="btn sm" style="text-decoration:none" href="https://pt.wikipedia.org/w/index.php?search=' + encodeURIComponent(r.query) + '" target="_blank" rel="noopener noreferrer">Buscar na Wikipédia</a><a class="btn sm" style="text-decoration:none" href="https://search.crossref.org/?q=' + encodeURIComponent(r.query) + '" target="_blank" rel="noopener noreferrer">Buscar no Crossref</a></div></div>';
+  }
+  if (wiki && wiki.items.length) body += '<h2 style="margin:18px 0 8px">Referência geral</h2><div class="stack">' + wiki.items.slice(0, 4).map((it, i) => realCard(it, i === 0)).join("") + "</div>";
+  if (cr && cr.items.length) body += '<h2 style="margin:18px 0 8px">Publicações científicas</h2><div class="stack">' + cr.items.map(it => realCard(it, false)).join("") + "</div>";
+  if (r.related.length) body += '<div class="card" style="margin-top:16px"><h3>Assuntos relacionados</h3><div class="row" style="margin-top:8px">' + r.related.map(t => '<button class="chip" data-a="relSearch" data-q="' + esc(t) + '">' + esc(t) + "</button>").join("") + '</div><p class="xs mut">Sugeridos a partir de outras páginas que a Wikipédia devolveu para a busca.</p></div>';
+  body += '<details class="card" style="margin-top:16px"><summary>Como ler estes resultados</summary><div class="sm" style="margin-top:8px"><div class="rsrc"><span class="pill k-ref">Referência geral</span> conteúdo introdutório (Wikipédia). Não é autoridade definitiva.</div><div class="rsrc" style="margin-top:6px"><span class="pill k-sci">Publicação científica</span> registro bibliográfico (Crossref). Mostra metadados, não o conteúdo do artigo.</div>'
+    + '<p class="mut" style="margin-top:10px">As categorias <b>fato documentado, interpretação, opinião, hipótese e controvérsia</b> não são aplicadas automaticamente aos resultados reais, pois isso exige análise do conteúdo (etapa futura com IA ou curadoria). Ao guardar uma nota, você mesmo pode classificá-la.</p></div></details>'
+    + '<details class="card" style="margin-top:12px"><summary>Detalhes da consulta</summary><div class="pipe">' + ["Pergunta recebida", "Consulta às fontes ativas", "Organização na ordem de relevância de cada fonte", "Síntese e verificação por IA", "Apresentação das referências"].map((s, i) => '<div><span class="dot' + (i === 3 ? "" : " on") + '"></span><span>' + s + (i === 3 ? ": <b>não realizado</b> (etapa futura)" : "") + "</span></div>").join("") + '</div><p class="xs mut">Consulta feita em ' + new Date(r.executedAt).toLocaleString("pt-BR") + ". A ordem dentro de cada fonte é a de relevância devolvida por ela; o app não reordena entre fontes.</p></details>";
+  return head + '<div class="home" style="margin-top:10px;max-width:none"><div style="max-width:620px">' + searchBox(r.query) + '</div><h1 style="margin:14px 0 6px;font-size:1.5rem">Resultados para “' + esc(r.query) + "”</h1>" + '<div class="rsrc">' + stat + "</div>" + body + "</div>";
+};
+</script>
+<script>
+"use strict";
+/* ---------- AÇÕES ---------- */
+function curNote() { return UI.params.note === "new" ? UI.draft : getNote(UI.params.note); }
+function persist() { Store.save(); }
+async function runDemo(q, mode) {
+  q = (q || "").trim(); if (!q) { toast("Digite um assunto para pesquisar."); return; }
+  mode = mode || S().settings.mode; UI.lastQuery = q;
+  const r = await Pipeline.run(q, mode), ok = !!r.answer;
+  S().history.push({ id: uid(), q, topicId: ok ? r.answer.topicId : null, mode, ts: Date.now(), matched: ok }); persist();
+  UI.result = ok ? r : { notFound: true, query: q }; UI.depth = "detalhada";
+  go("resultados", {});
+}
+function pointItem(topic, p) { return { titulo: p.t, texto: p.d, refs: p.src.slice(), topicId: topic.id, classe: p.tipo }; }
+
+function nbForm(nb) {
+  modal(nb ? "Renomear caderno" : "Novo caderno", '<form data-form="nb"><label class="l" for="nb-n">Nome</label><input type="text" id="nb-n" value="' + esc(nb ? nb.nome : "") + '" required><label class="l" for="nb-d" style="margin-top:10px">Descrição (opcional)</label><textarea id="nb-d" rows="2">' + esc(nb ? nb.desc : "") + '</textarea><p class="xs mut">🔒 Cadernos são privados por padrão.</p><div class="row" style="margin-top:12px"><button class="btn pri" type="submit">Salvar</button><button class="btn" type="button" data-a="closeModal">Cancelar</button></div></form>');
+  UI.editNb = nb ? nb.id : null;
+}
+function gen(kind) {
+  const ids = Object.keys(UI.sel).filter(k => UI.sel[k] && getNote(k));
+  if (!ids.length) { toast("Selecione ao menos uma nota."); return; }
+  const ns = ids.map(getNote);
+  const txt = n => (n.fonte ? n.fonte.texto : "") + (n.texto ? " " + n.texto : "");
+  if (kind === "resumo") UI.material = { kind, titulo: "Resumo de " + ns.length + " nota(s)", items: ns.map(n => n.titulo + ": " + sentences(txt(n)).slice(0, 2).join(" ")) };
+  if (kind === "cartoes") { const cards = ns.filter(n => txt(n).trim()).map(n => ({ f: n.titulo, b: sentences(txt(n)).slice(0, 2).join(" ") })); if (!cards.length) { toast("As notas escolhidas não têm texto."); return; } UI.material = { kind, titulo: "Cartões de revisão", cards, items: cards.map(c => c.f + " → " + c.b) }; UI.cardIdx = 0; UI.cardFlip = false; }
+  if (kind === "perguntas") UI.material = { kind, titulo: "Perguntas de estudo", items: ns.flatMap(n => ["Explique com suas palavras: " + n.titulo, "Nesse ponto, o que é fato e o que é interpretação? (" + n.titulo + ")"]) };
+  render(true);
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-a]"); if (!el) return;
+  const a = el.dataset.a, d = el.dataset;
+  if (a === "mbk") { if (e.target === el) closeModal(); return; }
+  const A = {
+    nav() { UI.stack = []; UI.memTab = d.v === "memoria" ? UI.memTab : UI.memTab; go(d.v); },
+    more() { modal("Mais", '<div class="stack">' + ["historico", "materiais", "configuracoes"].map(v => { const n = NAV.find(x => x[0] === v); return '<button class="btn" style="justify-content:flex-start" data-a="navClose" data-v="' + v + '">' + n[2] + " " + n[1] + "</button>"; }).join("") + '<button class="btn" data-a="navClose" data-v="inicio">Tela inicial</button></div>'); },
+    navClose() { closeModal(); UI.stack = []; go(d.v); },
+    closeModal() { closeModal(); },
+    back() { back(); },
+    backResult() { go("resultados", {}, { back: true }); },
+    setMode() { S().settings.mode = d.m; persist(); render(true); },
+    searchTopic() { runDemo(TOPICS[d.id].titulo, "geral"); },
+    repeatSearch() { const h = S().history.find(x => x.id === d.id); if (!h) return; if (h.mode === "real") runSearch(h.q); else runDemo(h.q, h.mode); },
+    showSource() { const s = SOURCES[d.id]; modal("Fonte", '<span class="badge" style="color:var(--tl)">' + esc(s.tipo) + '</span><h3 style="margin:10px 0 2px">' + esc(s.titulo) + '</h3><p class="sm mut">' + esc(s.autor) + " · " + esc(s.data) + '</p><p class="xs"><b>Verificação:</b> não consultada nesta demonstração. Referência clássica citada como ponto de partida; sem link e sem conferência da passagem exata.</p><button class="btn" data-a="closeModal">Fechar</button>'); },
+    savePoint() { const T = TOPICS[UI.result.answer.topicId]; openSaveModal(pointItem(T, UI.result.answer.pontos[+d.i])); },
+    saveSummary() { const T = TOPICS[UI.result.answer.topicId]; openSaveModal({ titulo: T.titulo + ": resumo", texto: T.entenda, refs: [...new Set(T.pontos.flatMap(p => p.src))].slice(0, 3), topicId: T.id }); },
+    saveLayer() { const T = TOPICS[UI.result.answer.topicId], l = UI.depth; openSaveModal({ titulo: T.titulo + ": " + l, texto: T.aprofundar[l].join(" "), refs: [], topicId: T.id }); },
+    confirmSave() {
+      const p = UI.pending; let nbId = $("#sv-nb").value;
+      if (nbId === "__new") { const nm = $("#sv-nn").value.trim(); if (!nm) { toast("Dê um nome ao caderno."); return; } nbId = uid(); S().notebooks.push({ id: nbId, nome: nm, desc: "", cats: [], created: Date.now() }); }
+      const now = Date.now();
+      const cat = $("#sv-cat") && nbId === $("#sv-nb").value ? $("#sv-cat").value : "", cl = $("#sv-cl") ? $("#sv-cl").value : "";
+      S().notes.push({ id: uid(), nb: nbId, cat, classe: cl || undefined, titulo: p.titulo, kind: "nota", fonte: { original: p.texto, texto: p.texto, refs: p.refs, topicId: p.topicId, real: p.real || undefined }, texto: "", comentarios: [], estado: "guardado", created: now, updated: now });
+      persist(); closeModal(); toast("Guardado em “" + getNb(nbId).nome + "”.");
+    },
+    openFilter() { const sc = S().settings.sources || { wikipedia: true, crossref: true }; modal("Fontes de pesquisa", '<p class="sm mut">Escolha onde pesquisar. Ambas são gratuitas e consultadas direto do seu navegador.</p><label class="row" style="padding:8px 0"><input type="checkbox" id="fw" style="width:auto"' + (sc.wikipedia ? " checked" : "") + '> <span><b>Wikipédia</b> (referência geral)</span></label><label class="row" style="padding:8px 0"><input type="checkbox" id="fc" style="width:auto"' + (sc.crossref ? " checked" : "") + '> <span><b>Crossref</b> (publicações científicas)</span></label><div class="row" style="margin-top:12px"><button class="btn pri" data-a="saveFilter">Aplicar</button><button class="btn" data-a="closeModal">Cancelar</button></div>'); },
+    saveFilter() { const w = $("#fw").checked, c = $("#fc").checked; if (!w && !c) { toast("Escolha ao menos uma fonte."); return; } S().settings.sources = { wikipedia: w, crossref: c }; persist(); closeModal(); render(true); },
+    saveReal() { const it = UI.result.items.find(x => x.id === d.id); if (it) openSaveModal(itemToSave(it)); },
+    relSearch() { runSearch(d.q); },
+    retry() { runSearch(UI.result.query, true); },
+    goCont() { const rev = reviewList(); UI.memTab = rev.length ? "revisao" : "perguntas"; UI.stack = []; go("memoria"); },
+    openNoteHome() { go("editar", { note: d.id }); },
+    goDeep() { go("aprofundar", {}); }, goFontes() { go("fontes", {}); },
+    layer() { UI.depth = d.l; render(true); },
+    graphNode() {
+      if (d.id) { runDemo(TOPICS[d.id].titulo, "geral"); return; }
+      modal(d.label, '<p class="sm">Este assunto não tem conteúdo neste protótipo. Você pode deixá-lo na sua lista para estudar depois.</p><div class="row"><button class="btn pri" data-a="wishClose" data-label="' + esc(d.label) + '">Estudar depois</button><button class="btn" data-a="closeModal">Fechar</button></div>');
+    },
+    wishClose() { addWish(d.label); closeModal(); render(true); toast("Adicionado à lista."); },
+    wish() { addWish(d.label); render(true); }, unwish() { S().memory.wishlist = S().memory.wishlist.filter(x => x !== d.label); persist(); render(true); },
+    memTab() { UI.memTab = d.t; render(true); },
+    quizTopic() { UI.quiz = { id: d.id, i: 0, shown: false, ans: "" }; UI.memTab = "perguntas"; UI.stack = []; go("memoria"); },
+    qShow() { const t = $("#qa"); UI.quiz.ans = t ? t.value : ""; UI.quiz.shown = true; render(true); },
+    qNext() {
+      const q = UI.quiz, rec = S().memory.quiz[q.id] || { ok: 0, rev: 0, ts: 0 }; rec[d.r === "ok" ? "ok" : "rev"]++; rec.ts = Date.now(); S().memory.quiz[q.id] = rec; persist();
+      if (q.i + 1 < QUIZ[q.id].length) { UI.quiz = { id: q.id, i: q.i + 1, shown: false, ans: "" }; } else { UI.quiz = null; toast("Perguntas concluídas."); }
+      render(true);
+    },
+    qExit() { UI.quiz = null; render(true); },
+    markOk() { getNote(d.id).estado = "compreendido"; getNote(d.id).updated = Date.now(); persist(); render(true); },
+    clearHist() { confirmBox("Apagar todo o histórico de pesquisas?", "Apagar histórico", () => { S().history = []; persist(); render(true); }); },
+    delHist() { S().history = S().history.filter(x => x.id !== d.id); persist(); render(true); },
+    newNb() { nbForm(null); }, editNb() { nbForm(getNb(d.id)); },
+    delNb() { const nb = getNb(d.id), n = notesOf(nb.id).length; confirmBox("Excluir o caderno “" + nb.nome + "”" + (n ? " e suas " + n + " nota(s)" : "") + "? Esta ação não pode ser desfeita.", "Excluir", () => { S().notes = S().notes.filter(x => x.nb !== nb.id); S().notebooks = S().notebooks.filter(x => x.id !== nb.id); persist(); render(true); toast("Caderno excluído."); }); },
+    openNb() { UI.stack = [{ view: "cadernos", params: {} }]; go("caderno", { nb: d.id }); },
+    catSel() { UI.params = { ...UI.params, cat: d.c }; render(true); },
+    newCat() { modal("Nova categoria", '<form data-form="cat"><label class="l" for="cat-n">Nome</label><input type="text" id="cat-n" required><div class="row" style="margin-top:12px"><button class="btn pri" type="submit">Criar</button><button class="btn" type="button" data-a="closeModal">Cancelar</button></div></form>'); },
+    newNote() { const nb = getNb(UI.params.nb); UI.draft = { id: "new", nb: nb.id, cat: UI.params.cat || "", titulo: "", kind: "nota", fonte: null, texto: "", comentarios: [], estado: "guardado", created: Date.now(), updated: Date.now(), isNew: true }; go("editar", { note: "new" }); },
+    editNote() { go("editar", { note: d.id }); },
+    cancelNote() { back("cadernos"); },
+    moveNote() { UI.moveId = d.id; const n = getNote(d.id); modal("Mover nota", '<label class="l" for="mv">Caderno de destino</label><select id="mv">' + S().notebooks.map(b => '<option value="' + b.id + '"' + (b.id === n.nb ? " selected" : "") + ">" + esc(b.nome) + "</option>").join("") + '</select><div class="row" style="margin-top:14px"><button class="btn pri" data-a="confirmMove">Mover</button><button class="btn" data-a="closeModal">Cancelar</button></div>'); },
+    confirmMove() { const n = getNote(UI.moveId), to = $("#mv").value; if (to !== n.nb) { n.nb = to; n.cat = ""; n.updated = Date.now(); persist(); } closeModal(); render(true); toast("Nota movida."); },
+    delNote() { confirmBox("Excluir esta nota? Esta ação não pode ser desfeita.", "Excluir nota", () => { S().notes = S().notes.filter(x => x.id !== d.id); persist(); render(true); toast("Nota excluída."); }); },
+    confirmOk() { const cb = UI.confirmCb; closeModal(); UI.confirmCb = null; if (cb) cb(); },
+    restoreFonte() { const n = curNote(); if (n && n.fonte) { $("#f-fonte").value = n.fonte.original; toast("Texto original restaurado (salve para confirmar)."); } },
+    delCom() { const n = curNote(); n.comentarios.splice(+d.i, 1); persist(); render(true); },
+    gen() { gen(d.k); }, flipCard() { UI.cardFlip = !UI.cardFlip; render(true); },
+    cardMove() { const L = UI.material.cards.length; UI.cardIdx = (UI.cardIdx + +d.d + L) % L; UI.cardFlip = false; render(true); },
+    clearMaterial() { UI.material = null; render(true); },
+    saveMaterial() { const m = UI.material; if (!S().notebooks.length) { toast("Crie um caderno primeiro."); return; } openSaveModalMaterial(m); },
+    confirmSaveMat() {
+      const m = UI.material, nbId = $("#sv-nb").value, now = Date.now();
+      S().notes.push({ id: uid(), nb: nbId, cat: "", titulo: m.titulo, kind: "material", fonte: null, texto: m.items.join("\n\n"), comentarios: [], estado: "guardado", created: now, updated: now });
+      persist(); closeModal(); toast("Material guardado."); UI.material = null; render(true);
+    },
+    theme() { S().settings.theme = d.t; persist(); render(true); },
+    exportData() { const json = JSON.stringify(S(), null, 2); let dl = false; try { const u = URL.createObjectURL(new Blob([json], { type: "application/json" })), l = document.createElement("a"); l.href = u; l.download = "entenda-o-mundo-copia.json"; document.body.appendChild(l); l.click(); l.remove(); dl = true; } catch (x) { /* o download pode ser bloqueado */ } modal("Exportar cópia", '<p class="sm mut">' + (dl ? "Tentei baixar o arquivo. Se nada baixou, copie o texto abaixo e guarde onde quiser." : "O download não está disponível aqui. Copie o texto abaixo e guarde onde quiser.") + '</p><textarea rows="8" readonly id="exp">' + esc(json) + '</textarea><div class="row" style="margin-top:12px"><button class="btn" data-a="copyExp">Copiar</button><button class="btn" data-a="closeModal">Fechar</button></div>'); },
+    copyExp() { const t = $("#exp"); t.select(); try { navigator.clipboard.writeText(t.value).then(() => toast("Copiado."), () => toast("Selecione e copie manualmente.")); } catch (x) { toast("Selecione e copie manualmente."); } },
+    importData() { modal("Importar cópia", '<p class="sm mut">Cole aqui o conteúdo de uma cópia exportada. Isso substitui os dados atuais.</p><textarea rows="8" id="imp" placeholder="{ ... }"></textarea><div class="row" style="margin-top:12px"><button class="btn pri" data-a="confirmImport">Importar</button><button class="btn" data-a="closeModal">Cancelar</button></div>'); },
+    confirmImport() { try { const o = JSON.parse($("#imp").value); if (!o || o.v !== 1 || !Array.isArray(o.notes) || !Array.isArray(o.notebooks) || !o.settings) throw 0; o.history = o.history || []; o.memory = o.memory || { quiz: {}, wishlist: [] }; Store.state = o; persist(); closeModal(); UI.result = null; UI.quiz = null; render(false); toast("Cópia importada."); } catch (x) { toast("Conteúdo inválido. Nada foi alterado."); } },
+    resetData() { confirmBox("Apagar seus dados e voltar aos exemplos iniciais? Notas e cadernos que você criou serão perdidos.", "Restaurar", () => { Store.state = seed(); persist(); UI.result = null; UI.quiz = null; UI.material = null; UI.sel = {}; render(false); toast("Dados restaurados."); }); }
+  };
+  if (A[a]) A[a]();
+});
+function addWish(l) { if (!S().memory.wishlist.includes(l)) { S().memory.wishlist.push(l); persist(); } }
+function openSaveModalMaterial(m) {
+  modal("Guardar material", '<label class="l" for="sv-nb">Caderno</label><select id="sv-nb">' + S().notebooks.map(b => '<option value="' + b.id + '">' + esc(b.nome) + "</option>").join("") + '</select><div class="row" style="margin-top:14px"><button class="btn pri" data-a="confirmSaveMat">Guardar</button><button class="btn" data-a="closeModal">Cancelar</button></div>');
+}
+
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "sv-nb") { const n = $("#sv-new"); if (n) n.classList.toggle("hide", t.value !== "__new"); const cs = $("#sv-cat"), nb = getNb(t.value); if (cs) cs.innerHTML = '<option value="">Sem categoria</option>' + (nb ? nb.cats.map(c => "<option>" + esc(c) + "</option>").join("") : ""); return; }
+  if (t.id === "ne") { UI.params = { ...UI.params, est: t.value }; render(true); return; }
+  const c = t.dataset.c;
+  if (c === "setEstado") { const n = getNote(t.dataset.id); n.estado = t.value; n.updated = Date.now(); persist(); render(true); }
+  else if (c === "sel") { UI.sel[t.dataset.id] = t.checked; }
+  else if (c === "src") { const s = S().settings; s.sources = s.sources || { wikipedia: true, crossref: true }; s.sources[t.dataset.s] = t.checked; if (!s.sources.wikipedia && !s.sources.crossref) { s.sources[t.dataset.s] = true; t.checked = true; toast("Deixe ao menos uma fonte ativa."); } persist(); render(true); }
+  else if (c === "fs") { S().settings.fontScale = +t.value; persist(); document.documentElement.style.setProperty("--fs", t.value); }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "hf" || t.id === "nq") {
+    if (t.id === "hf") UI.hfilter = t.value; else UI.params = { ...UI.params, q: t.value };
+    const id = t.id, pos = t.selectionStart; render(true); const n = document.getElementById(id); if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+  }
+});
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".flipin")) { e.preventDefault(); UI.cardFlip = !UI.cardFlip; render(true); } if (e.key === "Escape") closeModal(); });
+document.addEventListener("submit", e => {
+  const f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault();
+  const k = f.dataset.form;
+  if (k === "search") runSearch($("#q").value);
+  if (k === "nb") {
+    const nome = $("#nb-n").value.trim(); if (!nome) return;
+    if (UI.editNb) { const nb = getNb(UI.editNb); nb.nome = nome; nb.desc = $("#nb-d").value.trim(); } else S().notebooks.push({ id: uid(), nome, desc: $("#nb-d").value.trim(), cats: [], created: Date.now() });
+    persist(); closeModal(); render(true);
+  }
+  if (k === "cat") { const nm = $("#cat-n").value.trim(), nb = getNb(UI.params.nb); if (nm && !nb.cats.includes(nm)) { nb.cats.push(nm); persist(); } closeModal(); render(true); }
+  if (k === "note") {
+    const n = curNote(), t = $("#f-t").value.trim(); if (!t) return;
+    n.titulo = t; n.nb = $("#f-nb").value; n.cat = ($("#f-cat").value && getNb(n.nb).cats.includes($("#f-cat").value)) ? $("#f-cat").value : ""; n.estado = $("#f-es").value; n.texto = $("#f-obs").value;
+    if (n.fonte && $("#f-fonte")) n.fonte.texto = $("#f-fonte").value;
+    n.updated = Date.now();
+    if (n.isNew) { delete n.isNew; n.id = uid(); S().notes.push(n); UI.draft = null; }
+    persist(); toast("Nota salva."); UI.params = { nb: n.nb }; UI.stack = [{ view: "cadernos", params: {} }]; go("caderno", { nb: n.nb }, { back: true });
+  }
+  if (k === "com") { const v = $("#f-com").value.trim(); if (!v) return; const n = curNote(); n.comentarios.push({ txt: v, ts: Date.now() }); n.updated = Date.now(); persist(); render(true); }
+});
+/* mudar de caderno no formulário atualiza as categorias */
+document.addEventListener("change", e => { if (e.target.id === "f-nb") { const nb = getNb(e.target.value), s = $("#f-cat"); s.innerHTML = '<option value="">Sem categoria</option>' + nb.cats.map(c => "<option>" + esc(c) + "</option>").join(""); } });
+
+/* ---------- INICIALIZAÇÃO ---------- */
+(function init() {
+  const h = (location.hash || "").replace("#", "");
+  const simple = ["inicio", "painel", "pesquisa", "memoria", "historico", "cadernos", "materiais", "configuracoes"];
+  UI.view = simple.includes(h) ? h : "inicio";
+  matchMedia("(prefers-color-scheme: light)").addEventListener && matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { if (S().settings.theme === "auto") render(true); });
+  render(false);
+})();
+</script>
+</body></html>
